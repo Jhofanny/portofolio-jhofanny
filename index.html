@@ -61,6 +61,8 @@
     }
   }
   *{box-sizing:border-box}
+  html,body{overflow-x:clip}
+  img,svg,video{max-width:100%}
   html{scroll-behavior:smooth;scroll-padding-top:84px}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
   ::selection{background:var(--navy);color:#fff}
@@ -128,6 +130,7 @@
   .hero-inner{position:relative;padding:72px 0 64px}
   @media (max-width:820px){ .hero-inner{padding:44px 0 40px} }
   .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+  .hero-grid > *, .proj-visual, .proj-body{min-width:0}
   @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;gap:36px} }
   .status{
     display:inline-flex;align-items:center;gap:9px;
@@ -171,6 +174,7 @@
   .hero-meta div{padding:18px 28px 0 0;margin-right:28px}
   .hero-meta div + div{border-left:1px solid var(--line);padding-left:28px;margin-right:28px}
   @media (max-width:560px){ .hero-meta div{padding-right:16px;margin-right:16px} .hero-meta div + div{padding-left:16px;margin-right:16px} }
+  @media (max-width:400px){ .hero-meta b{font-size:18px} .hero-meta span{font-size:11.5px} }
   .hero-meta b{display:block;font-size:21px;letter-spacing:-.03em;font-weight:800;line-height:1.15}
   .hero-meta b em{font-style:normal;color:var(--gold);font-size:15px}
   .hero-meta span{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}
@@ -183,7 +187,7 @@
   }
   @media (max-width:560px){ .mock-wrap::before{inset:14px -8px -8px 14px} }
   .mock{
-    position:relative;z-index:1;
+    position:relative;z-index:1;width:100%;min-width:0;
     background:var(--surface);border:1px solid var(--line-strong);border-radius:20px;
     box-shadow:var(--shadow-lg);overflow:hidden;
   }
@@ -192,7 +196,7 @@
   .mock-bar i:nth-child(1){background:#e8e5da}.mock-bar i:nth-child(2){background:#dedbd0}.mock-bar i:nth-child(3){background:#d2cfc2}
   @media (prefers-color-scheme: dark){ .mock-bar i{background:var(--line-strong)} }
   .mock-url{
-    margin-left:10px;flex:1;background:var(--surface-2);border-radius:8px;
+    margin-left:10px;flex:1;min-width:0;background:var(--surface-2);border-radius:8px;
     font-size:12px;color:var(--muted);padding:5px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     font-family:"IBM Plex Mono",monospace;display:flex;align-items:center;gap:7px;
   }
@@ -202,23 +206,26 @@
     color:#14743a;background:#e6f6ec;padding:4px 8px;border-radius:6px;
   }
   @media (prefers-color-scheme: dark){ .mock-live{color:#3ecf74;background:#123324} }
-  .mock-body{display:grid;grid-template-columns:104px 1fr;min-height:236px}
-  @media (max-width:400px){ .mock-body{grid-template-columns:84px 1fr} }
-  .mock-side{background:var(--navy);padding:16px 11px;display:flex;flex-direction:column;gap:6px}
-  .mock-side b{color:#fff;font-size:12.5px;margin-bottom:8px;letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
-  .mock-side b::before{content:"SF";font-family:"IBM Plex Mono",monospace;font-size:9px;font-weight:600;background:rgba(255,255,255,.16);border-radius:5px;padding:3px 5px;letter-spacing:.04em}
+  .mock-body{display:grid;grid-template-columns:118px minmax(0,1fr);min-height:236px}
+  @media (max-width:480px){ .mock-body{grid-template-columns:84px minmax(0,1fr)} }
+  .mock-side{background:var(--navy);padding:16px 11px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow:hidden}
+  .mock-side b{color:#fff;font-size:11.5px;margin-bottom:8px;letter-spacing:-.01em;display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .mock-side b::before{content:"SF";font-family:"IBM Plex Mono",monospace;font-size:9px;font-weight:600;background:rgba(255,255,255,.16);border-radius:5px;padding:3px 5px;letter-spacing:.04em;flex:none}
+  @media (max-width:480px){ .mock-side b{font-size:0;gap:0} .mock-side b::before{font-size:9px} }
   .mock-side span{height:24px;border-radius:7px;background:rgba(255,255,255,.10);display:block}
   .mock-side span.on{background:#fff}
   .mock-side span.short{width:72%}
-  .mock-main{padding:18px}
+  .mock-main{padding:18px;min-width:0}
+  @media (max-width:480px){ .mock-main{padding:14px 12px} }
   .mock-main-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
   .mock-main h4{margin:0;font-size:14.5px;letter-spacing:-.01em;font-weight:700}
   .mock-pill{font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:999px;font-family:"IBM Plex Mono",monospace}
-  .mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
-  .mock-cards div{border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:var(--surface)}
+  .mock-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}
+  .mock-cards div{border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:var(--surface);min-width:0}
   .mock-cards small{color:var(--muted);font-size:10.5px;display:block;font-weight:600;letter-spacing:.02em}
-  .mock-cards b{font-size:15.5px;letter-spacing:-.02em}
-  .mock-chart{display:flex;align-items:flex-end;gap:7px;height:56px;padding:12px 12px 0;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+  .mock-cards b{font-size:15.5px;letter-spacing:-.02em;overflow-wrap:break-word}
+  @media (max-width:480px){ .mock-cards{gap:7px} .mock-cards div{padding:8px 9px} .mock-cards b{font-size:13.5px} }
+  .mock-chart{display:flex;align-items:flex-end;gap:7px;height:64px;padding:12px 12px 0;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
   .mock-chart i{flex:1;border-radius:5px 5px 0 0;background:var(--accent-soft);display:block;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent)}
   .mock-chart i.hot{background:var(--accent);box-shadow:none}
   .mock-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;color:var(--muted)}
@@ -275,8 +282,8 @@
   .proj.featured{grid-column:1 / -1}
   @media (min-width:900px){
     .proj.featured{display:grid;grid-template-columns:1.05fr .95fr}
-    .proj.featured .proj-visual{padding:26px 0 26px 26px;display:flex}
-    .proj.featured .proj-visual .mock{flex:1}
+    .proj.featured .proj-visual{padding:26px 0 26px 26px;display:flex;align-items:center;min-width:0}
+    .proj.featured .proj-visual .mock{flex:1;align-self:center}
     .proj.featured .proj-body{padding:30px 30px 30px 28px;justify-content:center}
   }
   .proj-visual{padding:20px 20px 0}

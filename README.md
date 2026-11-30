@@ -4,4 +4,4 @@ Portofolio Meyzel Jhofany Yuana — Junior Python Developer / Junior Backend Dev
 
 Proyek: StockFlow, FinanceTrack, dan Deteksi Pesan Phishing Berbasis NLP.
 
-Live: http://209.97.169.72/portfolio/
+Live: https://meyzel.my.id/
