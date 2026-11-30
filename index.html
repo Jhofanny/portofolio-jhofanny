@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portofolio Meyzel Jhofany Yuana — Junior Python Developer / Junior Backend Developer di Yogyakarta. Proyek: StockFlow, FinanceTrack, dan Deteksi Pesan Phishing Berbasis NLP." />
+<link rel="icon" href="data:," />
+<title>Portofolio Jhofanny — Meyzel Jhofany Yuana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#fbfbf9;
+    --bg-2:#f3f3ef;
+    --surface:#ffffff;
+    --surface-2:#f4f4f0;
+    --ink:#0c1222;
+    --ink-2:#3a4358;
+    --muted:#6b7280;
+    --line:#e6e4dc;
+    --line-strong:#d8d5cb;
+    --navy:#0f1a33;
+    --navy-2:#1a2a52;
+    --accent:#1e4fd8;
+    --accent-deep:#173ea8;
+    --accent-soft:#e9eefc;
+    --accent-ink:#ffffff;
+    --gold:#b98a2f;
+    --gold-soft:#f7ecd2;
+    --radius:18px;
+    --radius-sm:12px;
+    --shadow-sm:0 1px 0 rgba(12,18,34,.04), 0 4px 14px -6px rgba(12,18,34,.08);
+    --shadow:0 1px 0 rgba(12,18,34,.03), 0 12px 32px -12px rgba(12,18,34,.14), 0 24px 48px -24px rgba(12,18,34,.10);
+    --shadow-lg:0 2px 0 rgba(12,18,34,.03), 0 20px 44px -16px rgba(12,18,34,.22), 0 40px 80px -32px rgba(12,18,34,.16);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0f1e;
+      --bg-2:#0e162c;
+      --surface:#121a30;
+      --surface-2:#18223e;
+      --ink:#f4f5f1;
+      --ink-2:#c9cfdd;
+      --muted:#8f99b0;
+      --line:#232f4f;
+      --line-strong:#2e3d64;
+      --navy:#0f1a33;
+      --navy-2:#1a2a52;
+      --accent:#7aa2ff;
+      --accent-deep:#a8c0ff;
+      --accent-soft:#1b2a52;
+      --accent-ink:#0a0f1e;
+      --gold:#d9a94a;
+      --gold-soft:#2a2312;
+      --shadow-sm:0 1px 0 rgba(0,0,0,.25), 0 4px 14px -6px rgba(0,0,0,.35);
+      --shadow:0 1px 0 rgba(0,0,0,.25), 0 12px 32px -12px rgba(0,0,0,.5);
+      --shadow-lg:0 2px 0 rgba(0,0,0,.3), 0 20px 44px -16px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  ::selection{background:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){ ::selection{background:var(--accent);color:var(--accent-ink)} }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Plus Jakarta Sans", ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    font-size:16px;
+  }
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  @media (max-width:560px){ .wrap{padding:0 18px} }
+  .mono{font-family:"IBM Plex Mono", ui-monospace, monospace}
+
+  /* ---------- Nav ---------- */
+  header.site{
+    position:sticky;top:0;z-index:30;
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-mark{
+    width:40px;height:40px;border-radius:11px;background:var(--navy);color:#fff;
+    display:grid;place-items:center;font-size:15px;font-weight:800;letter-spacing:-.02em;flex:none;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), var(--shadow-sm);
+    font-family:"IBM Plex Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){ .brand-mark{background:var(--accent);color:var(--accent-ink)} }
+  .brand-name{font-weight:800;letter-spacing:-.02em;font-size:16.5px;line-height:1.1}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;line-height:1.25;letter-spacing:.01em}
+  nav.links{display:flex;gap:2px;align-items:center}
+  nav.links a{
+    text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:600;
+    padding:9px 13px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center;
+    transition:background .18s ease,color .18s ease;
+  }
+  nav.links a:hover{background:var(--surface-2);color:var(--ink)}
+  nav.links a.nav-cta{background:var(--navy);color:#fff;margin-left:8px;padding:9px 16px}
+  nav.links a.nav-cta:hover{background:var(--navy-2);color:#fff}
+  @media (prefers-color-scheme: dark){ nav.links a.nav-cta{background:var(--accent);color:var(--accent-ink)} }
+  @media (max-width:760px){
+    nav.links a:not(.nav-cta){display:none}
+    .brand small{display:none}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(720px 340px at 88% -60px, color-mix(in srgb, var(--accent) 9%, transparent), transparent 65%),
+      linear-gradient(var(--bg), var(--bg));
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(color-mix(in srgb, var(--ink) 13%, transparent) 1px, transparent 1px);
+    background-size:26px 26px;
+    -webkit-mask-image:linear-gradient(to bottom, black 0%, transparent 62%);
+            mask-image:linear-gradient(to bottom, black 0%, transparent 62%);
+  }
+  .hero-inner{position:relative;padding:72px 0 64px}
+  @media (max-width:820px){ .hero-inner{padding:44px 0 40px} }
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;gap:36px} }
+  .status{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+    color:var(--ink-2);font-size:13px;font-weight:600;padding:7px 14px 7px 10px;border-radius:999px;
+  }
+  .status i{width:22px;height:22px;border-radius:50%;background:#e6f6ec;display:grid;place-items:center;flex:none}
+  .status i::after{content:"";width:8px;height:8px;border-radius:50%;background:#1a9e4b;display:block}
+  @media (prefers-color-scheme: dark){ .status i{background:#123324} .status i::after{background:#3ecf74} }
+  .status b{color:var(--ink);font-weight:700}
+  h1{
+    font-size:clamp(38px,5.6vw,60px);line-height:1.04;letter-spacing:-.035em;
+    margin:22px 0 0;font-weight:800;text-wrap:balance;
+  }
+  h1 .thin{display:block;font-weight:600;color:var(--muted);letter-spacing:-.025em}
+  .role{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    font-size:15px;color:var(--ink);font-weight:700;margin:20px 0 0;
+  }
+  .role .sep{width:28px;height:1px;background:var(--gold);display:inline-block}
+  .role span{color:var(--muted);font-weight:600}
+  .lede{color:var(--ink-2);font-size:17.5px;line-height:1.7;max-width:56ch;margin:16px 0 0}
+  .lede strong{color:var(--ink)}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;
+    border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;
+    transition:transform .18s ease, background .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .btn .arr{font-weight:600;transition:transform .18s ease}
+  .btn:hover .arr{transform:translate(2px,-2px)}
+  .btn-primary{background:var(--navy);color:#fff;box-shadow:0 10px 22px -10px rgba(15,26,51,.5)}
+  .btn-primary:hover{background:var(--navy-2)}
+  @media (prefers-color-scheme: dark){ .btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:none} }
+  .btn-ghost{background:var(--surface);border-color:var(--line-strong);color:var(--ink);box-shadow:var(--shadow-sm)}
+  .btn-ghost:hover{border-color:var(--ink);background:var(--surface)}
+  .hero-meta{
+    display:grid;grid-template-columns:repeat(3,auto);gap:0;margin-top:36px;
+    border-top:1px solid var(--line);
+  }
+  .hero-meta div{padding:18px 28px 0 0;margin-right:28px}
+  .hero-meta div + div{border-left:1px solid var(--line);padding-left:28px;margin-right:28px}
+  @media (max-width:560px){ .hero-meta div{padding-right:16px;margin-right:16px} .hero-meta div + div{padding-left:16px;margin-right:16px} }
+  .hero-meta b{display:block;font-size:21px;letter-spacing:-.03em;font-weight:800;line-height:1.15}
+  .hero-meta b em{font-style:normal;color:var(--gold);font-size:15px}
+  .hero-meta span{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+
+  /* Browser mockup — premium */
+  .mock-wrap{position:relative}
+  .mock-wrap::before{
+    content:"";position:absolute;inset:22px -14px -14px 22px;border:1px solid var(--line-strong);
+    border-radius:22px;background:var(--surface-2);z-index:0;
+  }
+  @media (max-width:560px){ .mock-wrap::before{inset:14px -8px -8px 14px} }
+  .mock{
+    position:relative;z-index:1;
+    background:var(--surface);border:1px solid var(--line-strong);border-radius:20px;
+    box-shadow:var(--shadow-lg);overflow:hidden;
+  }
+  .mock-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+  .mock-bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .mock-bar i:nth-child(1){background:#e8e5da}.mock-bar i:nth-child(2){background:#dedbd0}.mock-bar i:nth-child(3){background:#d2cfc2}
+  @media (prefers-color-scheme: dark){ .mock-bar i{background:var(--line-strong)} }
+  .mock-url{
+    margin-left:10px;flex:1;background:var(--surface-2);border-radius:8px;
+    font-size:12px;color:var(--muted);padding:5px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    font-family:"IBM Plex Mono",monospace;display:flex;align-items:center;gap:7px;
+  }
+  .mock-url::before{content:"";width:7px;height:7px;border-radius:50%;background:#1a9e4b;flex:none}
+  .mock-live{
+    flex:none;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.08em;
+    color:#14743a;background:#e6f6ec;padding:4px 8px;border-radius:6px;
+  }
+  @media (prefers-color-scheme: dark){ .mock-live{color:#3ecf74;background:#123324} }
+  .mock-body{display:grid;grid-template-columns:104px 1fr;min-height:236px}
+  @media (max-width:400px){ .mock-body{grid-template-columns:84px 1fr} }
+  .mock-side{background:var(--navy);padding:16px 11px;display:flex;flex-direction:column;gap:6px}
+  .mock-side b{color:#fff;font-size:12.5px;margin-bottom:8px;letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
+  .mock-side b::before{content:"SF";font-family:"IBM Plex Mono",monospace;font-size:9px;font-weight:600;background:rgba(255,255,255,.16);border-radius:5px;padding:3px 5px;letter-spacing:.04em}
+  .mock-side span{height:24px;border-radius:7px;background:rgba(255,255,255,.10);display:block}
+  .mock-side span.on{background:#fff}
+  .mock-side span.short{width:72%}
+  .mock-main{padding:18px}
+  .mock-main-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .mock-main h4{margin:0;font-size:14.5px;letter-spacing:-.01em;font-weight:700}
+  .mock-pill{font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:999px;font-family:"IBM Plex Mono",monospace}
+  .mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+  .mock-cards div{border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:var(--surface)}
+  .mock-cards small{color:var(--muted);font-size:10.5px;display:block;font-weight:600;letter-spacing:.02em}
+  .mock-cards b{font-size:15.5px;letter-spacing:-.02em}
+  .mock-chart{display:flex;align-items:flex-end;gap:7px;height:56px;padding:12px 12px 0;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+  .mock-chart i{flex:1;border-radius:5px 5px 0 0;background:var(--accent-soft);display:block;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent)}
+  .mock-chart i.hot{background:var(--accent);box-shadow:none}
+  .mock-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;color:var(--muted)}
+  .mock-caption a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:1px}
+  .mock-caption a:hover{color:var(--accent)}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0}
+  @media (max-width:820px){ section{padding:48px 0} }
+  section.tint{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px;flex-wrap:wrap}
+  .sec-head .no{
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--gold);display:flex;align-items:center;gap:10px;margin-bottom:12px;
+  }
+  .sec-head .no::after{content:"";width:36px;height:1px;background:var(--line-strong)}
+  .sec-head h2{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.03em;margin:0;font-weight:800;line-height:1.15;text-wrap:balance}
+  .sec-head p{color:var(--muted);margin:0;max-width:44ch;font-size:15.5px}
+
+  /* About */
+  .about{display:grid;grid-template-columns:1.5fr .9fr;gap:20px;align-items:stretch}
+  @media (max-width:820px){ .about{grid-template-columns:1fr} }
+  .about-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px;box-shadow:var(--shadow-sm);
+  }
+  @media (max-width:560px){ .about-card{padding:22px} }
+  .about-card p{margin:0 0 14px;color:var(--ink-2);font-size:16.5px;line-height:1.75}
+  .about-card p:last-child{margin-bottom:0}
+  .about-card strong{color:var(--ink)}
+  .about-card .drop::first-letter{font-size:1.55em;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+  @media (prefers-color-scheme: dark){ .about-card .drop::first-letter{color:var(--accent)} }
+  .about-side{
+    background:var(--navy);color:#dbe2f0;border-radius:var(--radius);padding:28px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:22px;box-shadow:var(--shadow);
+  }
+  .about-side h3{margin:0;color:#fff;font-size:15px;letter-spacing:-.01em}
+  .about-facts{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column}
+  .about-facts li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px}
+  .about-facts li span{color:#93a1c0}
+  .about-facts li b{color:#fff;font-weight:700;text-align:right}
+  .about-side .stack-line{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#93a1c0;line-height:1.9;word-break:break-word}
+  .about-side .stack-line b{color:#fff;font-weight:600}
+
+  /* ---------- Projects ---------- */
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media (max-width:820px){ .projects{grid-template-columns:1fr} }
+  .proj{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;
+    transition:box-shadow .22s ease, transform .22s ease, border-color .22s ease;
+  }
+  .proj:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:var(--line-strong)}
+  .proj.featured{grid-column:1 / -1}
+  @media (min-width:900px){
+    .proj.featured{display:grid;grid-template-columns:1.05fr .95fr}
+    .proj.featured .proj-visual{padding:26px 0 26px 26px;display:flex}
+    .proj.featured .proj-visual .mock{flex:1}
+    .proj.featured .proj-body{padding:30px 30px 30px 28px;justify-content:center}
+  }
+  .proj-visual{padding:20px 20px 0}
+  .proj-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:13px;flex:1}
+  .proj-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .proj h3{margin:0;font-size:20.5px;letter-spacing:-.025em;line-height:1.3;font-weight:800}
+  .proj.featured h3{font-size:clamp(21px,2.6vw,25px)}
+  .proj .sub{margin:4px 0 0;font-size:13px;color:var(--muted);font-weight:600;font-family:"IBM Plex Mono",monospace;letter-spacing:.01em}
+  .badge{
+    flex:none;font-size:11.5px;font-weight:700;letter-spacing:.07em;padding:6px 11px;border-radius:999px;
+    background:#e6f6ec;color:#14743a;display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;
+  }
+  .badge i{width:7px;height:7px;border-radius:50%;background:#1a9e4b;box-shadow:0 0 0 3px rgba(26,158,75,.18)}
+  @media (prefers-color-scheme: dark){ .badge{background:#123324;color:#3ecf74} .badge i{background:#3ecf74;box-shadow:0 0 0 3px rgba(62,207,116,.18)} }
+  .badge.plain{background:var(--surface-2);color:var(--ink-2);letter-spacing:.04em}
+  .proj p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.7}
+  .proj p a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent)}
+  .proj p a:hover{border-bottom-color:var(--accent)}
+  .feat{list-style:none;margin:2px 0 0;padding:16px 0 0;border-top:1px dashed var(--line-strong);display:grid;grid-template-columns:1fr 1fr;gap:9px 18px}
+  @media (max-width:560px){ .feat{grid-template-columns:1fr} }
+  .feat li{font-size:14.5px;color:var(--ink-2);font-weight:500;padding-left:24px;position:relative}
+  .feat li::before{
+    content:"";position:absolute;left:0;top:4px;width:15px;height:15px;border-radius:5px;
+    background:var(--accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  .feat li::after{
+    content:"";position:absolute;left:4.5px;top:8px;width:6px;height:3.5px;
+    border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);
+  }
+  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+  .tag{
+    font-size:12px;font-weight:600;background:var(--surface-2);color:var(--ink-2);
+    padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+    font-family:"IBM Plex Mono",monospace;letter-spacing:.01em;
+  }
+  .proj-actions{display:flex;gap:9px;flex-wrap:wrap;padding-top:2px}
+  .proj-actions .btn{min-height:44px;padding:10px 17px;font-size:14.5px;border-radius:11px}
+
+  /* Mini visual */
+  .mini-visual{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:8px 18px}
+  .mini-visual .row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 2px;border-bottom:1px dashed var(--line-strong)}
+  .mini-visual .row:last-child{border-bottom:0}
+  .mini-visual small{color:var(--muted);font-size:11.5px;display:block;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .mini-visual b{font-size:15px;text-align:right;letter-spacing:-.01em}
+  .mini-visual .row > b{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--muted);text-align:right}
+  .mini-visual .acc{color:var(--accent)!important}
+
+  /* ---------- Skills ---------- */
+  .skills-layout{display:grid;grid-template-columns:.85fr 1.4fr;gap:44px;align-items:start}
+  @media (max-width:820px){ .skills-layout{grid-template-columns:1fr;gap:26px} }
+  .skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .skill-tags .tag{font-size:13.5px;padding:9px 15px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;letter-spacing:0;box-shadow:var(--shadow-sm)}
+  .skill-tags .tag.hot{background:var(--navy);border-color:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){ .skill-tags .tag.hot{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)} }
+  .skills-note{color:var(--muted);font-size:14.5px;margin:16px 0 0;max-width:36ch}
+  .skill-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
+  .skill-rows li{
+    display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 4px;
+    border-bottom:1px solid var(--line-strong);align-items:start;
+  }
+  .skill-rows .idx{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--gold);padding-top:3px}
+  .skill-rows h3{margin:0 0 4px;font-size:16.5px;letter-spacing:-.015em;font-weight:700}
+  .skill-rows p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65;max-width:58ch}
+
+  /* ---------- Education ---------- */
+  .edu{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);padding:8px 30px;display:grid;grid-template-columns:1fr auto;gap:8px 28px;align-items:stretch;
+  }
+  @media (max-width:640px){ .edu{grid-template-columns:1fr;padding:8px 22px} }
+  .edu-main{padding:22px 0}
+  .edu h3{margin:0 0 6px;font-size:21px;letter-spacing:-.02em;font-weight:800}
+  .edu p{margin:0;color:var(--ink-2);font-size:15px}
+  .edu p.dim{color:var(--muted);font-size:14px;margin-top:6px}
+  .edu .ipk{
+    display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;
+    border-left:1px solid var(--line);padding:22px 0 22px 30px;min-width:170px;
+  }
+  @media (max-width:640px){ .edu .ipk{border-left:0;border-top:1px solid var(--line);align-items:flex-start;text-align:left;padding:20px 0} }
+  .edu .ipk b{display:block;font-size:52px;letter-spacing:-.045em;line-height:1;color:var(--ink);font-weight:800}
+  .edu .ipk b em{font-style:normal;font-size:22px;color:var(--muted);font-weight:700}
+  .edu .ipk span{font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:8px;font-family:"IBM Plex Mono",monospace}
+
+  /* ---------- Timeline ---------- */
+  .steps{list-style:none;margin:0;padding:0;position:relative}
+  .steps::before{content:"";position:absolute;left:19px;top:14px;bottom:14px;width:1px;background:var(--line-strong)}
+  .steps li{display:grid;grid-template-columns:40px 1fr;gap:20px;padding:20px 0;position:relative}
+  .steps li:first-child{padding-top:4px}
+  .steps li:last-child{padding-bottom:4px}
+  .step-n{
+    width:40px;height:40px;border-radius:50%;background:var(--surface);color:var(--ink);
+    border:1.5px solid var(--line-strong);
+    display:grid;place-items:center;font-weight:700;font-size:14px;position:relative;z-index:1;
+    font-family:"IBM Plex Mono",monospace;
+  }
+  .steps li.done .step-n{background:var(--navy);border-color:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){ .steps li.done .step-n{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)} }
+  .step-body{padding-top:6px}
+  .step-body .pr{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+  .steps h3{margin:2px 0 5px;font-size:17px;letter-spacing:-.015em;font-weight:700}
+  .steps p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.7;max-width:66ch}
+
+  /* ---------- Contact ---------- */
+  .contact{
+    position:relative;overflow:hidden;
+    background:var(--navy);color:#dbe2f0;border-radius:24px;padding:44px 40px;
+    box-shadow:var(--shadow-lg);
+  }
+  @media (max-width:560px){ .contact{padding:32px 24px} }
+  .contact::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px);
+    background-size:24px 24px;
+    -webkit-mask-image:linear-gradient(to left, black, transparent 55%);
+            mask-image:linear-gradient(to left, black, transparent 55%);
+  }
+  .contact-grid{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+  @media (max-width:820px){ .contact-grid{grid-template-columns:1fr} }
+  .contact .no{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.14em;color:#c9a44f;margin-bottom:14px;display:block}
+  .contact h2{margin:0 0 10px;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.03em;color:#fff;font-weight:800;line-height:1.15}
+  .contact p{margin:0;color:#a9b6d2;max-width:50ch;font-size:15.5px;line-height:1.7}
+  .contact-actions{display:flex;flex-direction:column;gap:10px}
+  .contact-actions .btn{justify-content:space-between;background:#fff;color:var(--navy);border-radius:13px;padding:14px 18px}
+  .contact-actions .btn:hover{background:#eef1f8}
+  .contact-actions .btn small{display:block;font-size:11.5px;font-weight:600;color:#66738f;letter-spacing:.06em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace}
+  .contact-actions .btn .lbl{font-size:15px;font-weight:700;line-height:1.3;text-align:left}
+  .contact-actions .btn.line{background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+  .contact-actions .btn.line small{color:#93a1c0}
+  .contact-actions .btn.line:hover{background:rgba(255,255,255,.12)}
+
+  footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+  footer .f-brand{font-weight:700;color:var(--ink-2)}
+  footer a{color:var(--ink-2);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line-strong)}
+  footer a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#atas" aria-label="Portofolio Jhofanny">
+      <span class="brand-mark">MJ</span>
+      <span><span class="brand-name">Jhofanny</span><small>Meyzel Jhofany Yuana</small></span>
+    </a>
+    <nav class="links" aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#pendidikan">Pendidikan</a>
+      <a class="nav-cta" href="#kontak">Hubungi saya</a>
+    </nav>
+  </div>
+</header>
+
+<main id="atas">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-grid">
+        <div>
+          <span class="status"><i></i><span><b>Live</b> — StockFlow sedang online di VPS</span></span>
+          <h1>Meyzel Jhofany <span class="thin">Yuana</span></h1>
+          <p class="role">Junior Python Developer <span class="sep"></span> <span>Junior Backend Developer</span></p>
+          <p class="lede">Lulusan S1 Teknik Komputer Universitas AMIKOM Yogyakarta dengan pengalaman mengembangkan aplikasi web menggunakan <strong>Python, Flask, dan SQL</strong>. Proyek utama saya, <strong>StockFlow</strong>, sudah online di VPS saya sendiri.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#proyek">Lihat proyek saya <span class="arr">↓</span></a>
+            <a class="btn btn-ghost" href="http://209.97.169.72/" target="_blank" rel="noopener">Live Demo StockFlow <span class="arr">↗</span></a>
+          </div>
+          <div class="hero-meta">
+            <div><b>Yogyakarta</b><span>Lokasi · Indonesia</span></div>
+            <div><b>3,51 <em>/ 4,00</em></b><span>IPK · AMIKOM</span></div>
+            <div><b>3</b><span>Proyek utama</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="mock-wrap">
+            <div class="mock" aria-label="Pratinjau dashboard StockFlow">
+              <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">209.97.169.72 — Dashboard StockFlow</span><span class="mock-live">LIVE</span></div>
+              <div class="mock-body">
+                <div class="mock-side"><b>StockFlow</b><span class="on"></span><span></span><span class="short"></span><span></span><span class="short"></span></div>
+                <div class="mock-main">
+                  <div class="mock-main-head"><h4>Dashboard</h4><span class="mock-pill">Ringkasan</span></div>
+                  <div class="mock-cards">
+                    <div><small>Total Produk</small><b>—</b></div>
+                    <div><small>Stok Masuk</small><b>—</b></div>
+                    <div><small>Stok Keluar</small><b>—</b></div>
+                  </div>
+                  <div class="mock-chart" aria-hidden="true"><i style="height:38%"></i><i style="height:58%"></i><i style="height:44%"></i><i style="height:72%"></i><i class="hot" style="height:88%"></i><i style="height:64%"></i><i style="height:78%"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="mock-caption"><span>Dashboard StockFlow — modern minimal, panel netral, satu aksen.</span><a href="http://209.97.169.72/" target="_blank" rel="noopener">Coba demonya ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TENTANG -->
+  <section id="tentang">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="no">01 / TENTANG</span>
+          <h2>Tentang saya</h2>
+        </div>
+        <p>Backend developer pemula yang belajar dengan cara membangun, mengaudit, dan men-deploy aplikasi sungguhan.</p>
+      </div>
+      <div class="about">
+        <div class="about-card">
+          <p class="drop">Saya <strong>Meyzel Jhofany Yuana</strong>, lulusan <strong>S1 Teknik Komputer Universitas AMIKOM Yogyakarta</strong> dengan <strong>IPK 3,51/4,00</strong>. Saya memiliki pengalaman pengembangan aplikasi web dengan <strong>Python, Flask, dan SQL</strong>, dan tertarik pada <strong>backend development</strong>.</p>
+          <p>Saya belajar dengan cara langsung praktik: membuat aplikasi, mengaudit keamanannya, memperbaikinya lewat <strong>branch &amp; pull request di GitHub</strong>, lalu men-deploy-nya sendiri ke VPS (DigitalOcean, Ubuntu 24.04, Nginx + Gunicorn). Saat ini saya berbasis di <strong>Yogyakarta, Indonesia</strong>.</p>
+        </div>
+        <aside class="about-side" aria-label="Fakta singkat">
+          <div>
+            <h3>Fakta singkat</h3>
+            <ul class="about-facts">
+              <li><span>Fokus</span><b>Backend · Python</b></li>
+              <li><span>Basis</span><b>Yogyakarta, ID</b></li>
+              <li><span>Lulusan</span><b>AMIKOM · 2026</b></li>
+              <li><span>Status demo</span><b>StockFlow live</b></li>
+            </ul>
+          </div>
+          <p class="stack-line">stack utama —<br><b>Python · Flask · SQLite · Git · Nginx · Gunicorn</b></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYEK -->
+  <section id="proyek" class="tint">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="no">02 / PROYEK</span>
+          <h2>Proyek pilihan</h2>
+        </div>
+        <p>Tiga proyek utama dari CV saya. StockFlow bisa langsung dicoba lewat live demo, sisanya bisa dilihat di GitHub.</p>
+      </div>
+      <div class="projects">
+
+        <article class="proj featured">
+          <div class="proj-visual">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">StockFlow — Produk &amp; Stok</span><span class="mock-live">LIVE</span></div>
+              <div class="mock-body">
+                <div class="mock-side"><b>StockFlow</b><span class="on"></span><span></span><span class="short"></span><span></span><span class="short"></span></div>
+                <div class="mock-main">
+                  <div class="mock-main-head"><h4>Produk &amp; Stok</h4><span class="mock-pill">Inventaris</span></div>
+                  <div class="mock-cards">
+                    <div><small>Produk</small><b>CRUD</b></div>
+                    <div><small>Stok</small><b>Masuk / Keluar</b></div>
+                    <div><small>Laporan</small><b>Laba</b></div>
+                  </div>
+                  <div class="mock-chart" aria-hidden="true"><i style="height:46%"></i><i style="height:66%"></i><i style="height:52%"></i><i class="hot" style="height:84%"></i><i style="height:60%"></i><i style="height:74%"></i><i style="height:56%"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div>
+                <h3>StockFlow — Sistem Manajemen Inventaris dan Penjualan</h3>
+                <p class="sub">Proyek pribadi · 2026</p>
+              </div>
+              <span class="badge"><i></i> LIVE</span>
+            </div>
+            <p>Aplikasi web untuk mengelola inventaris dan penjualan usaha suku cadang dan aksesori motor. Sudah melewati audit keamanan dan perbaikan tampilan, dan sekarang live di VPS saya sendiri.</p>
+            <ul class="feat">
+              <li>CRUD produk lengkap</li>
+              <li>Stok masuk / keluar</li>
+              <li>Dashboard ringkasan inventaris &amp; penjualan</li>
+              <li>Laporan penjualan dan laba</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span>
+              <span class="tag">HTML / CSS</span><span class="tag">Gunicorn</span><span class="tag">Nginx</span>
+            </div>
+            <div class="proj-actions">
+              <a class="btn btn-primary" href="http://209.97.169.72/" target="_blank" rel="noopener">Live Demo <span class="arr">↗</span></a>
+              <a class="btn btn-ghost" href="https://github.com/Jhofanny/stockflow" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-visual">
+            <div class="mini-visual" aria-hidden="true">
+              <div class="row"><span><small>Transaksi</small><b>Pemasukan</b></span><b class="acc">+ masuk</b></div>
+              <div class="row"><span><small>Transaksi</small><b>Pengeluaran</b></span><b>− keluar</b></div>
+              <div class="row"><span><small>Riwayat</small><b>Semua transaksi tercatat</b></span><b>SQLite</b></div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div>
+                <h3>FinanceTrack — Aplikasi Keuangan Pribadi</h3>
+                <p class="sub">Proyek pribadi · 2026</p>
+              </div>
+              <span class="badge plain">GitHub</span>
+            </div>
+            <p>Aplikasi keuangan pribadi untuk mencatat pemasukan, pengeluaran, dan riwayat transaksi, supaya arus uang harian lebih terkontrol dan mudah ditelusuri.</p>
+            <p>Proyek terkait: repo <a href="https://github.com/Jhofanny/catatan-keuangan" target="_blank" rel="noopener">catatan-keuangan</a> di GitHub saya.</p>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span>
+            </div>
+            <div class="proj-actions">
+              <a class="btn btn-ghost" href="https://github.com/Jhofanny/catatan-keuangan" target="_blank" rel="noopener">Repo catatan-keuangan <span class="arr">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-visual">
+            <div class="mini-visual" aria-hidden="true">
+              <div class="row"><span><small>Input</small><b>Pesan teks singkat</b></span><b>Teks</b></div>
+              <div class="row"><span><small>Proses</small><b>Analisis NLP</b></span><b class="acc">NLP</b></div>
+              <div class="row"><span><small>Output</small><b>Indikasi phishing / aman</b></span><b>Deteksi</b></div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div>
+                <h3>Deteksi Pesan Phishing Berbasis NLP</h3>
+                <p class="sub">Skripsi · AMIKOM Yogyakarta · 2026</p>
+              </div>
+              <span class="badge plain">Skripsi</span>
+            </div>
+            <p>Penelitian skripsi yang menggunakan Natural Language Processing (NLP) untuk mendeteksi pesan phishing pada pesan teks singkat — membantu mengenali pesan penipuan sebelum sempat merugikan penerimanya.</p>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">NLP (dasar)</span>
+            </div>
+            <div class="proj-actions">
+              <a class="btn btn-ghost" href="https://github.com/Jhofanny" target="_blank" rel="noopener">GitHub — @Jhofanny <span class="arr">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- KEAHLIAN -->
+  <section id="keahlian">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="no">03 / KEAHLIAN</span>
+          <h2>Keahlian &amp; cara kerja</h2>
+        </div>
+        <p>Teknologi dari CV saya — dan bagaimana saya memakainya di proyek nyata.</p>
+      </div>
+      <div class="skills-layout">
+        <div>
+          <div class="skill-tags" role="list" aria-label="Daftar keahlian">
+            <span class="tag hot" role="listitem">Python</span>
+            <span class="tag hot" role="listitem">Flask</span>
+            <span class="tag" role="listitem">SQLite</span>
+            <span class="tag" role="listitem">SQL (dasar)</span>
+            <span class="tag" role="listitem">HTML</span>
+            <span class="tag" role="listitem">CSS</span>
+            <span class="tag" role="listitem">Git</span>
+            <span class="tag" role="listitem">GitHub</span>
+            <span class="tag" role="listitem">CRUD</span>
+            <span class="tag" role="listitem">unittest (dasar)</span>
+            <span class="tag" role="listitem">NLP (dasar)</span>
+          </div>
+          <p class="skills-note">Fokus terkuat saya ada di backend Python — sisanya adalah pendukung yang saya pakai setiap hari saat membangun dan men-deploy aplikasi.</p>
+        </div>
+        <ol class="skill-rows">
+          <li><span class="idx">01</span><div><h3>Backend Development</h3><p>Membangun aplikasi web dengan Python dan Flask — routing, logika server, dan operasi CRUD ke database SQLite dengan SQL.</p></div></li>
+          <li><span class="idx">02</span><div><h3>Deploy ke VPS</h3><p>Menjalankan aplikasi Flask di VPS Ubuntu dengan Gunicorn dan Nginx — StockFlow live dengan cara ini.</p></div></li>
+          <li><span class="idx">03</span><div><h3>Version Control</h3><p>Bekerja dengan Git dan GitHub: branch, pull request, review, dan merge — alur yang dipakai di semua perbaikan StockFlow.</p></div></li>
+          <li><span class="idx">04</span><div><h3>Pengujian</h3><p>Menulis tes dasar dengan unittest supaya perubahan baru tidak merusak fitur yang sudah jalan.</p></div></li>
+          <li><span class="idx">05</span><div><h3>Frontend Dasar</h3><p>Membuat tampilan web dengan HTML dan CSS, bergaya modern minimal dan bersih seperti dashboard StockFlow.</p></div></li>
+          <li><span class="idx">06</span><div><h3>NLP</h3><p>Dasar Natural Language Processing, diterapkan pada skripsi deteksi pesan phishing dari teks singkat.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENDIDIKAN -->
+  <section id="pendidikan" class="tint">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="no">04 / PENDIDIKAN</span>
+          <h2>Pendidikan</h2>
+        </div>
+      </div>
+      <div class="edu">
+        <div class="edu-main">
+          <h3>Universitas AMIKOM Yogyakarta</h3>
+          <p>S1 Teknik Komputer · 2022 – 2026</p>
+          <p class="dim">Skripsi: Deteksi Pesan Phishing Berbasis NLP.</p>
+        </div>
+        <div class="ipk">
+          <b>3,51 <em>/ 4,00</em></b>
+          <span>Indeks Prestasi Kumulatif</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERJALANAN -->
+  <section id="perjalanan">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="no">05 / PERJALANAN</span>
+          <h2>Bagaimana StockFlow sampai live</h2>
+        </div>
+        <p>Perjalanan proyek utama saya — dari kode di GitHub sampai bisa dibuka publik.</p>
+      </div>
+      <ol class="steps">
+        <li class="done">
+          <span class="step-n">1</span>
+          <div class="step-body">
+            <span class="pr">PR #1 · KEAMANAN</span>
+            <h3>Dibangun &amp; diaudit</h3>
+            <p>StockFlow dibuat dengan Flask + SQLite, lalu diaudit keamanannya. Temuannya diperbaiki lewat PR #1: akun demo dibuat aman untuk portofolio, ada batas percobaan login, dan header keamanan ditambahkan.</p>
+          </div>
+        </li>
+        <li class="done">
+          <span class="step-n">2</span>
+          <div class="step-body">
+            <span class="pr">PR #2 · BUGFIX</span>
+            <h3>Bug login diperbaiki</h3>
+            <p>Login sempat gagal dengan error 400 karena cookie aman hanya mau jalan di HTTPS. Diperbaiki lewat PR #2 — cookie aman kini hanya aktif saat HTTPS, dan login di HTTP berjalan normal.</p>
+          </div>
+        </li>
+        <li class="done">
+          <span class="step-n">3</span>
+          <div class="step-body">
+            <span class="pr">PR #3 · TAMPILAN</span>
+            <h3>Tampilan dirombak</h3>
+            <p>Dashboard didesain ulang bergaya modern minimal dan bersih lewat PR #3 — panel netral, satu warna aksen, sidebar navy solid.</p>
+          </div>
+        </li>
+        <li class="done">
+          <span class="step-n">4</span>
+          <div class="step-body">
+            <span class="pr">DEPLOY · VPS SENDIRI</span>
+            <h3>Live di VPS sendiri</h3>
+            <p>StockFlow berjalan di DigitalOcean Droplet (Ubuntu 24.04) dengan Gunicorn + Nginx + systemd, mode produksi. Langkah berikutnya: domain sendiri dan HTTPS supaya alamatnya lebih profesional dan cookie aman bisa aktif penuh.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" style="padding-top:8px">
+    <div class="wrap">
+      <div class="contact">
+        <div class="contact-grid">
+          <div>
+            <span class="no">06 / KONTAK</span>
+            <h2>Mari terhubung.</h2>
+            <p>Saya terbuka untuk peluang sebagai Junior Python Developer / Junior Backend Developer. Kirim email, lihat kode saya di GitHub, atau langsung coba live demo StockFlow.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn" href="mailto:yjhofan@gmail.com"><span><small>Email</small><span class="lbl">yjhofan@gmail.com</span></span><span class="arr">↗</span></a>
+            <a class="btn line" href="https://github.com/Jhofanny" target="_blank" rel="noopener"><span><small>GitHub</small><span class="lbl">@Jhofanny</span></span><span class="arr">↗</span></a>
+            <a class="btn line" href="http://209.97.169.72/" target="_blank" rel="noopener"><span><small>Live Demo</small><span class="lbl">StockFlow — 209.97.169.72</span></span><span class="arr">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="f-brand">© 2026 Meyzel Jhofany Yuana</span> — Yogyakarta, Indonesia</span>
+    <span><a href="mailto:yjhofan@gmail.com">Email</a> · <a href="https://github.com/Jhofanny" target="_blank" rel="noopener">GitHub</a> · <a href="http://209.97.169.72/" target="_blank" rel="noopener">StockFlow Live</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
