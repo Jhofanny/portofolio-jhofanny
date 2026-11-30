@@ -127,16 +127,6 @@
   .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
   .hero-grid > *, .proj-visual, .proj-body{min-width:0}
   @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;gap:36px} }
-  .status{
-    display:inline-flex;align-items:center;gap:9px;max-width:100%;
-    background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
-    color:var(--ink-2);font-size:13px;font-weight:600;padding:7px 14px 7px 10px;border-radius:999px;
-  }
-  .status i{width:22px;height:22px;border-radius:50%;background:#e6f6ec;display:grid;place-items:center;flex:none}
-  .status i::after{content:"";width:8px;height:8px;border-radius:50%;background:#1a9e4b;display:block}
-  @media (prefers-color-scheme: dark){ .status i{background:#123324} .status i::after{background:#3ecf74} }
-  .status b{color:var(--ink);font-weight:700}
-  .status > span{min-width:0;overflow-wrap:break-word}
   h1{
     font-size:clamp(38px,5.6vw,60px);line-height:1.04;letter-spacing:-.035em;
     margin:22px 0 0;font-weight:800;text-wrap:balance;
@@ -521,7 +511,6 @@
     <div class="wrap hero-inner">
       <div class="hero-grid">
         <div>
-          <span class="status"><i></i><span><b>Live</b> — StockFlow sedang online di VPS</span></span>
           <h1>Meyzel Jhofany <span class="thin">Yuana</span></h1>
           <p class="role">Junior Python Developer <span class="sep"></span> <span>Junior Backend Developer</span></p>
           <p class="lede">Lulusan S1 Teknik Komputer Universitas AMIKOM Yogyakarta dengan pengalaman mengembangkan aplikasi web menggunakan <strong>Python, Flask, dan SQL</strong>. Proyek utama saya, <strong>StockFlow</strong>, sudah online di VPS saya sendiri.</p>
