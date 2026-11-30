@@ -329,21 +329,10 @@
   .mini-visual .acc{color:var(--accent)!important}
 
   /* ---------- Skills ---------- */
-  .skills-layout{display:grid;grid-template-columns:.85fr 1.4fr;gap:44px;align-items:start}
-  @media (max-width:820px){ .skills-layout{grid-template-columns:1fr;gap:26px} }
   .skill-tags{display:flex;flex-wrap:wrap;gap:8px}
   .skill-tags .tag{font-size:13.5px;padding:9px 15px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;letter-spacing:0;box-shadow:var(--shadow-sm)}
   .skill-tags .tag.hot{background:var(--navy);border-color:var(--navy);color:#fff}
   @media (prefers-color-scheme: dark){ .skill-tags .tag.hot{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)} }
-  .skills-note{color:var(--muted);font-size:14.5px;margin:16px 0 0;max-width:36ch}
-  .skill-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
-  .skill-rows li{
-    display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 4px;
-    border-bottom:1px solid var(--line-strong);align-items:start;
-  }
-  .skill-rows .idx{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--gold);padding-top:3px}
-  .skill-rows h3{margin:0 0 4px;font-size:16.5px;letter-spacing:-.015em;font-weight:700}
-  .skill-rows p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65;max-width:58ch}
 
   /* ---------- Education ---------- */
   .edu{
@@ -631,35 +620,21 @@
       <div class="sec-head">
         <div>
           <span class="no">03 / KEAHLIAN</span>
-          <h2>Keahlian &amp; cara kerja</h2>
+          <h2>Keahlian</h2>
         </div>
-        <p>Teknologi dari CV saya — dan bagaimana saya memakainya di proyek nyata.</p>
       </div>
-      <div class="skills-layout">
-        <div>
-          <div class="skill-tags" role="list" aria-label="Daftar keahlian">
-            <span class="tag hot" role="listitem">Python</span>
-            <span class="tag hot" role="listitem">Flask</span>
-            <span class="tag" role="listitem">SQLite</span>
-            <span class="tag" role="listitem">SQL (dasar)</span>
-            <span class="tag" role="listitem">HTML</span>
-            <span class="tag" role="listitem">CSS</span>
-            <span class="tag" role="listitem">Git</span>
-            <span class="tag" role="listitem">GitHub</span>
-            <span class="tag" role="listitem">CRUD</span>
-            <span class="tag" role="listitem">unittest (dasar)</span>
-            <span class="tag" role="listitem">NLP (dasar)</span>
-          </div>
-          <p class="skills-note">Fokus terkuat saya ada di backend Python — sisanya adalah pendukung yang saya pakai setiap hari saat membangun dan men-deploy aplikasi.</p>
-        </div>
-        <ol class="skill-rows">
-          <li><span class="idx">01</span><div><h3>Backend Development</h3><p>Membangun aplikasi web dengan Python dan Flask — routing, logika server, dan operasi CRUD ke database SQLite dengan SQL.</p></div></li>
-          <li><span class="idx">02</span><div><h3>Deploy ke VPS</h3><p>Menjalankan aplikasi Flask di VPS Ubuntu dengan Gunicorn dan Nginx — StockFlow live dengan cara ini.</p></div></li>
-          <li><span class="idx">03</span><div><h3>Version Control</h3><p>Bekerja dengan Git dan GitHub: branch, pull request, review, dan merge — alur yang dipakai di semua perbaikan StockFlow.</p></div></li>
-          <li><span class="idx">04</span><div><h3>Pengujian</h3><p>Menulis tes dasar dengan unittest supaya perubahan baru tidak merusak fitur yang sudah jalan.</p></div></li>
-          <li><span class="idx">05</span><div><h3>Frontend Dasar</h3><p>Membuat tampilan web dengan HTML dan CSS, bergaya modern minimal dan bersih seperti dashboard StockFlow.</p></div></li>
-          <li><span class="idx">06</span><div><h3>NLP</h3><p>Dasar Natural Language Processing, diterapkan pada skripsi deteksi pesan phishing dari teks singkat.</p></div></li>
-        </ol>
+      <div class="skill-tags" role="list" aria-label="Daftar keahlian">
+        <span class="tag hot" role="listitem">Python</span>
+        <span class="tag hot" role="listitem">Flask</span>
+        <span class="tag" role="listitem">SQLite</span>
+        <span class="tag" role="listitem">SQL (dasar)</span>
+        <span class="tag" role="listitem">HTML</span>
+        <span class="tag" role="listitem">CSS</span>
+        <span class="tag" role="listitem">Git</span>
+        <span class="tag" role="listitem">GitHub</span>
+        <span class="tag" role="listitem">CRUD</span>
+        <span class="tag" role="listitem">unittest (dasar)</span>
+        <span class="tag" role="listitem">NLP (dasar)</span>
       </div>
     </div>
   </section>
