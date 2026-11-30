@@ -693,41 +693,33 @@
       <div class="sec-head">
         <div>
           <span class="no">05 / PERJALANAN</span>
-          <h2>Bagaimana StockFlow sampai live</h2>
+          <h2>Bagaimana website saya sampai live</h2>
         </div>
-        <p>Perjalanan proyek utama saya — dari kode di GitHub sampai bisa dibuka publik.</p>
+        <p>Tiga langkah yang sama untuk semua website saya — dari kode sampai bisa dibuka publik.</p>
       </div>
       <ol class="steps">
         <li class="done">
           <span class="step-n">1</span>
           <div class="step-body">
-            <span class="pr">PR #1 · KEAMANAN</span>
-            <h3>Dibangun &amp; diaudit</h3>
-            <p>StockFlow dibuat dengan Flask + SQLite, lalu diaudit keamanannya. Temuannya diperbaiki lewat PR #1: akun demo dibuat aman untuk portofolio, ada batas percobaan login, dan header keamanan ditambahkan.</p>
+            <span class="pr">GITHUB</span>
+            <h3>Kode di GitHub</h3>
+            <p>Semua proyek saya disimpan di GitHub dan dikerjakan lewat branch dan pull request, jadi setiap perubahan tercatat dan bisa ditinjau sebelum digabung.</p>
           </div>
         </li>
         <li class="done">
           <span class="step-n">2</span>
           <div class="step-body">
-            <span class="pr">PR #2 · BUGFIX</span>
-            <h3>Bug login diperbaiki</h3>
-            <p>Login sempat gagal dengan error 400 karena cookie aman hanya mau jalan di HTTPS, sementara situs waktu itu masih berjalan di HTTP. Diperbaiki lewat PR #2. Sekarang StockFlow sudah berjalan penuh di HTTPS di stockflow.meyzel.my.id, jadi cookie sesi aman (SESSION_COOKIE_SECURE) aktif sebagaimana mestinya.</p>
+            <span class="pr">VPS · DIGITALOCEAN</span>
+            <h3>Deploy ke VPS sendiri</h3>
+            <p>Website saya jalankan di VPS saya sendiri (DigitalOcean, Ubuntu 24.04) dengan Nginx — satu server untuk semua proyek saya.</p>
           </div>
         </li>
         <li class="done">
           <span class="step-n">3</span>
           <div class="step-body">
-            <span class="pr">PR #3 · TAMPILAN</span>
-            <h3>Tampilan dirombak</h3>
-            <p>Dashboard didesain ulang bergaya modern minimal dan bersih lewat PR #3 — panel netral, satu warna aksen, sidebar navy solid.</p>
-          </div>
-        </li>
-        <li class="done">
-          <span class="step-n">4</span>
-          <div class="step-body">
-            <span class="pr">DEPLOY · VPS SENDIRI</span>
-            <h3>Live di VPS sendiri — domain &amp; HTTPS aktif</h3>
-            <p>StockFlow berjalan di DigitalOcean Droplet (Ubuntu 24.04) dengan Gunicorn + Nginx + systemd, mode produksi. Sejak 30 November 2026, portofolio ini live di meyzel.my.id dan StockFlow di stockflow.meyzel.my.id — keduanya dengan HTTPS dari Let's Encrypt, HTTP otomatis dialihkan ke HTTPS, dan cookie sesi aman aktif penuh.</p>
+            <span class="pr">DOMAIN · LET'S ENCRYPT</span>
+            <h3>Domain sendiri + HTTPS</h3>
+            <p>Setiap website memakai domain saya, meyzel.my.id, dengan HTTPS dari Let's Encrypt. Contohnya: portofolio ini di meyzel.my.id dan StockFlow di stockflow.meyzel.my.id, live sejak 30 November 2026.</p>
           </div>
         </li>
       </ol>
