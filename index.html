@@ -25,13 +25,10 @@
     --navy:#0f1a33;
     --navy-2:#1a2a52;
     --accent:#1e4fd8;
-    --accent-deep:#173ea8;
     --accent-soft:#e9eefc;
     --accent-ink:#ffffff;
     --gold:#b98a2f;
-    --gold-soft:#f7ecd2;
     --radius:18px;
-    --radius-sm:12px;
     --shadow-sm:0 1px 0 rgba(12,18,34,.04), 0 4px 14px -6px rgba(12,18,34,.08);
     --shadow:0 1px 0 rgba(12,18,34,.03), 0 12px 32px -12px rgba(12,18,34,.14), 0 24px 48px -24px rgba(12,18,34,.10);
     --shadow-lg:0 2px 0 rgba(12,18,34,.03), 0 20px 44px -16px rgba(12,18,34,.22), 0 40px 80px -32px rgba(12,18,34,.16);
@@ -50,11 +47,9 @@
       --navy:#0f1a33;
       --navy-2:#1a2a52;
       --accent:#7aa2ff;
-      --accent-deep:#a8c0ff;
       --accent-soft:#1b2a52;
       --accent-ink:#0a0f1e;
       --gold:#d9a94a;
-      --gold-soft:#2a2312;
       --shadow-sm:0 1px 0 rgba(0,0,0,.25), 0 4px 14px -6px rgba(0,0,0,.35);
       --shadow:0 1px 0 rgba(0,0,0,.25), 0 12px 32px -12px rgba(0,0,0,.5);
       --shadow-lg:0 2px 0 rgba(0,0,0,.3), 0 20px 44px -16px rgba(0,0,0,.6);
@@ -236,6 +231,7 @@
   /* ---------- Sections ---------- */
   section{padding:64px 0}
   @media (max-width:820px){ section{padding:48px 0} }
+  section.contact-section{padding-top:8px}
   section.tint{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px;flex-wrap:wrap}
   .sec-head .no{
@@ -739,7 +735,7 @@
   </section>
 
   <!-- KONTAK -->
-  <section id="kontak" style="padding-top:8px">
+  <section id="kontak" class="contact-section">
     <div class="wrap">
       <div class="contact">
         <div class="contact-grid">
