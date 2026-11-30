@@ -253,6 +253,31 @@
   .about-card p{margin:0 0 14px;color:var(--ink-2);font-size:16.5px;line-height:1.75}
   .about-card p:last-child{margin-bottom:0}
   .about-card strong{color:var(--ink)}
+  .about-card .kw{
+    font-weight:700;color:var(--ink);white-space:nowrap;
+    background:var(--accent-soft);border:1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    padding:1px 8px;border-radius:7px;
+    box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  .about-card .kw-ipk{
+    font-weight:800;color:#7a5a14;white-space:nowrap;
+    background:color-mix(in srgb, var(--gold) 16%, transparent);
+    border:1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+    padding:1px 8px;border-radius:7px;
+    box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  @media (prefers-color-scheme: dark){ .about-card .kw-ipk{color:var(--gold)} }
+  .about-card .kw-vps{
+    font-weight:700;color:#fff;white-space:nowrap;
+    background:linear-gradient(135deg, var(--navy-2), var(--navy));
+    border:1px solid rgba(255,255,255,.14);
+    padding:1px 9px;border-radius:7px;
+    box-shadow:0 6px 14px -8px rgba(15,26,51,.55);
+    box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  @media (prefers-color-scheme: dark){
+    .about-card .kw-vps{background:linear-gradient(135deg, #9dbcff, var(--accent));color:var(--accent-ink);border-color:rgba(255,255,255,.25);box-shadow:none}
+  }
   .about-card .drop::first-letter{font-size:1.55em;font-weight:800;color:var(--navy);letter-spacing:-.02em}
   @media (prefers-color-scheme: dark){ .about-card .drop::first-letter{color:var(--accent)} }
   .about-side{
@@ -545,7 +570,7 @@
       </div>
       <div class="about">
         <div class="about-card">
-          <p class="drop">Saya <strong>Meyzel Jhofany Yuana</strong>, lulusan <strong>S1 Teknik Komputer AMIKOM Yogyakarta</strong> — <strong>IPK 3,51/4,00</strong>. Fokus saya <strong>backend</strong> dengan <strong>Python, Flask, dan SQL</strong>: belajar <strong>langsung praktik</strong>, audit keamanan, perbaiki lewat <strong>branch &amp; pull request GitHub</strong>, lalu deploy sendiri ke <strong>VPS DigitalOcean (Ubuntu 24.04, Nginx + Gunicorn)</strong>. Sekarang saya berbasis di <strong>Yogyakarta, Indonesia</strong>.</p>
+          <p class="drop">Saya <strong>Meyzel Jhofany Yuana</strong>, lulusan <strong>S1 Teknik Komputer AMIKOM Yogyakarta</strong> — <span class="kw-ipk">IPK 3,51/4,00</span>. Fokus saya <strong>backend</strong> dengan <span class="kw">Python</span>, <span class="kw">Flask</span>, dan <span class="kw">SQL</span>: belajar <strong>langsung praktik</strong>, audit keamanan, perbaiki lewat <strong>branch &amp; pull request GitHub</strong>, lalu deploy sendiri ke <span class="kw-vps">VPS DigitalOcean</span> (Ubuntu 24.04, Nginx + Gunicorn). Sekarang saya berbasis di <strong>Yogyakarta, Indonesia</strong>.</p>
         </div>
         <aside class="about-side" aria-label="Fakta singkat">
           <div>
