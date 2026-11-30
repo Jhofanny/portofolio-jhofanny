@@ -228,6 +228,7 @@
   .mock-chart{display:flex;align-items:flex-end;gap:7px;height:64px;padding:12px 12px 0;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
   .mock-chart i{flex:1;border-radius:5px 5px 0 0;background:var(--accent-soft);display:block;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent)}
   .mock-chart i.hot{background:var(--accent);box-shadow:none}
+  .mock-note{margin:9px 2px 0;font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}
   .mock-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;color:var(--muted)}
   .mock-caption a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:1px}
   .mock-caption a:hover{color:var(--accent)}
@@ -468,11 +469,12 @@
                 <div class="mock-main">
                   <div class="mock-main-head"><h4>Dashboard</h4><span class="mock-pill">Ringkasan</span></div>
                   <div class="mock-cards">
-                    <div><small>Total Produk</small><b>—</b></div>
-                    <div><small>Stok Masuk</small><b>—</b></div>
-                    <div><small>Stok Keluar</small><b>—</b></div>
+                    <div><small>Total Produk</small><b>128</b></div>
+                    <div><small>Stok Masuk</small><b>342</b></div>
+                    <div><small>Stok Keluar</small><b>297</b></div>
                   </div>
                   <div class="mock-chart" aria-hidden="true"><i style="height:38%"></i><i style="height:58%"></i><i style="height:44%"></i><i style="height:72%"></i><i class="hot" style="height:88%"></i><i style="height:64%"></i><i style="height:78%"></i></div>
+                  <p class="mock-note">Angka pada pratinjau ini adalah contoh.</p>
                 </div>
               </div>
             </div>
@@ -713,7 +715,7 @@
           <div class="step-body">
             <span class="pr">PR #2 · BUGFIX</span>
             <h3>Bug login diperbaiki</h3>
-            <p>Login sempat gagal dengan error 400 karena cookie aman hanya mau jalan di HTTPS. Diperbaiki lewat PR #2 — cookie aman kini hanya aktif saat HTTPS, dan login di HTTP berjalan normal.</p>
+            <p>Login sempat gagal dengan error 400 karena cookie aman hanya mau jalan di HTTPS, sementara situs waktu itu masih berjalan di HTTP. Diperbaiki lewat PR #2. Sekarang StockFlow sudah berjalan penuh di HTTPS di stockflow.meyzel.my.id, jadi cookie sesi aman (SESSION_COOKIE_SECURE) aktif sebagaimana mestinya.</p>
           </div>
         </li>
         <li class="done">
@@ -728,8 +730,8 @@
           <span class="step-n">4</span>
           <div class="step-body">
             <span class="pr">DEPLOY · VPS SENDIRI</span>
-            <h3>Live di VPS sendiri</h3>
-            <p>StockFlow berjalan di DigitalOcean Droplet (Ubuntu 24.04) dengan Gunicorn + Nginx + systemd, mode produksi. Langkah berikutnya: domain sendiri dan HTTPS supaya alamatnya lebih profesional dan cookie aman bisa aktif penuh.</p>
+            <h3>Live di VPS sendiri — domain &amp; HTTPS aktif</h3>
+            <p>StockFlow berjalan di DigitalOcean Droplet (Ubuntu 24.04) dengan Gunicorn + Nginx + systemd, mode produksi. Sejak 30 November 2026, portofolio ini live di meyzel.my.id dan StockFlow di stockflow.meyzel.my.id — keduanya dengan HTTPS dari Let's Encrypt, HTTP otomatis dialihkan ke HTTPS, dan cookie sesi aman aktif penuh.</p>
           </div>
         </li>
       </ol>
