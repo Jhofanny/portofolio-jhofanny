@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Portofolio Meyzel Jhofany Yuana — Junior Python Developer / Junior Backend Developer di Yogyakarta. Proyek: StockFlow, KasirKu, TokoAPI, FinanceTrack, dan Deteksi Pesan Phishing Berbasis NLP." />
+<meta name="description" content="Portofolio Meyzel Jhofany Yuana — Junior Python Developer / Junior Backend Developer di Yogyakarta. Proyek: TokoAPI Store, StockFlow, KasirKu, TokoAPI, FinanceTrack, dan Deteksi Pesan Phishing Berbasis NLP." />
 <link rel="icon" href="data:," />
 <title>Portofolio Jhofanny — Meyzel Jhofany Yuana</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -272,6 +272,9 @@
   .badge i{width:7px;height:7px;border-radius:50%;background:#1a9e4b;box-shadow:0 0 0 3px rgba(26,158,75,.18)}
   @media (prefers-color-scheme: dark){ .badge{background:#123324;color:#3ecf74} .badge i{background:#3ecf74;box-shadow:0 0 0 3px rgba(62,207,116,.18)} }
   .badge.plain{background:var(--surface-2);color:var(--ink-2);letter-spacing:.04em}
+  .badge.featured{background:var(--accent-soft);color:var(--accent);letter-spacing:.06em}
+  .proj-badges{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:none}
+  .proj.featured{border-color:color-mix(in srgb, var(--accent) 55%, transparent)}
   .proj p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.7}
   .proj p a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent)}
   .proj p a:hover{border-bottom-color:var(--accent)}
@@ -457,7 +460,7 @@
           <div class="hero-meta">
             <div><b>Yogyakarta</b><span>Lokasi · Indonesia</span></div>
             <div><b>3,51 <em>/ 4,00</em></b><span>IPK · AMIKOM</span></div>
-            <div><b>5</b><span>Proyek</span></div>
+            <div><b>6</b><span>Proyek</span></div>
           </div>
         </div>
       </div>
@@ -502,9 +505,46 @@
           <span class="no">02 / PROYEK</span>
           <h2>Proyek saya</h2>
         </div>
-        <p>StockFlow, KasirKu, dan TokoAPI bisa langsung dicoba lewat live demo, sisanya di GitHub.</p>
+        <p>TokoAPI Store, StockFlow, KasirKu, dan TokoAPI bisa langsung dicoba lewat live demo, sisanya di GitHub.</p>
       </div>
       <div class="projects">
+
+        <article class="proj featured">
+          <div class="proj-visual">
+            <div class="mini-visual" aria-hidden="true">
+              <div class="row"><span><small>Katalog</small><b>8 produk · Cari &amp; filter</b></span><b class="acc">Toko</b></div>
+              <div class="row"><span><small>Bayar</small><b>QRIS via Tripay</b></span><b class="acc">QRIS</b></div>
+              <div class="row"><span><small>Penjual</small><b>Dashboard &amp; laporan</b></span><b class="acc">Live</b></div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div>
+                <h3>TokoAPI Store — Toko Online</h3>
+                <p class="sub">Proyek pribadi · 2026</p>
+              </div>
+              <div class="proj-badges">
+                <span class="badge featured">★ UNGGULAN</span>
+                <span class="badge"><i></i> LIVE</span>
+              </div>
+            </div>
+            <p>Toko online di atas TokoAPI: katalog, keranjang, checkout, bayar QRIS via Tripay, dan dashboard penjual — tab pembeli dan admin dipisah, sudah lolos audit keamanan.</p>
+            <ul class="feat">
+              <li>Katalog + keranjang + checkout</li>
+              <li>Bayar QRIS via Tripay Sandbox</li>
+              <li>Dashboard penjual + laporan</li>
+              <li>Tab pembeli / admin dipisah</li>
+              <li>102 tes API · 0 temuan audit</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">JavaScript</span><span class="tag">HTML / CSS</span><span class="tag">Flask</span><span class="tag">Tripay</span>
+            </div>
+            <div class="proj-actions">
+              <a class="btn btn-primary" href="https://tokoapi.meyzel.my.id/toko/" target="_blank" rel="noopener">Live Demo <span class="arr">↗</span></a>
+              <a class="btn btn-ghost" href="https://github.com/Jhofanny/tokoapi-store" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
+            </div>
+          </div>
+        </article>
 
         <article class="proj">
           <div class="proj-visual">
@@ -580,7 +620,7 @@
             <div class="mini-visual" aria-hidden="true">
               <div class="row"><span><small>Auth</small><b>JWT · Admin / User</b></span><b class="acc">Token</b></div>
               <div class="row"><span><small>Belanja</small><b>Keranjang &amp; Checkout</b></span><b>Terkunci</b></div>
-              <div class="row"><span><small>Bayar</small><b>SIMULASI · Webhook</b></span><b class="acc">Dibayar</b></div>
+              <div class="row"><span><small>Bayar</small><b>TRIPAY · Webhook</b></span><b class="acc">Dibayar</b></div>
             </div>
           </div>
           <div class="proj-body">
@@ -591,12 +631,12 @@
               </div>
               <span class="badge"><i></i> LIVE</span>
             </div>
-            <p>REST API toko online: login JWT, keranjang, checkout, dan pembayaran simulasi — stok dikunci saat checkout dan berkurang permanen hanya setelah dibayar.</p>
+            <p>REST API toko online: login JWT, keranjang, checkout, dan pembayaran QRIS via Tripay Sandbox — stok dikunci saat checkout dan berkurang permanen hanya setelah dibayar.</p>
             <ul class="feat">
               <li>Auth JWT + refresh token</li>
               <li>Keranjang &amp; checkout atomik</li>
-              <li>Bayar &amp; webhook simulasi</li>
-              <li>73 tes · 0 kritikal</li>
+              <li>Bayar QRIS via Tripay + webhook</li>
+              <li>102 tes · 0 kritikal</li>
             </ul>
             <div class="tags">
               <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span>
