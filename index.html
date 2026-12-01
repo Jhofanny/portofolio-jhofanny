@@ -102,10 +102,29 @@
   nav.links a.nav-cta{background:var(--navy);color:#fff;margin-left:8px;padding:9px 16px}
   nav.links a.nav-cta:hover{background:var(--navy-2);color:#fff}
   @media (prefers-color-scheme: dark){ nav.links a.nav-cta{background:var(--accent);color:var(--accent-ink)} }
+  .nav-toggle{
+    display:none;flex:none;width:44px;height:44px;border-radius:12px;
+    border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;
+    align-items:center;justify-content:center;flex-direction:column;gap:5px;
+    padding:0;
+  }
+  .nav-toggle i{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s ease, opacity .2s ease}
+  .nav-toggle[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] i:nth-child(2){opacity:0}
+  .nav-toggle[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   @media (max-width:760px){
-    .nav{flex-wrap:wrap;padding-bottom:10px;row-gap:2px}
-    nav.links{order:3;flex-basis:100%;flex-wrap:wrap;row-gap:2px}
+    .nav{flex-wrap:nowrap;min-height:60px}
     .brand small{display:none}
+    .nav-toggle{display:inline-flex}
+    nav.links{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      flex-direction:column;align-items:stretch;gap:4px;
+      background:var(--bg);border-bottom:1px solid var(--line);
+      padding:10px 18px 16px;box-shadow:var(--shadow);
+    }
+    header.site.nav-open nav.links{display:flex}
+    nav.links a{padding:12px 14px;font-size:15px}
+    nav.links a.nav-cta{margin-left:0;text-align:center;justify-content:center;margin-top:6px}
   }
 
   /* ---------- Hero ---------- */
@@ -133,9 +152,10 @@
   }
   h1 .thin{display:block;font-weight:600;color:var(--muted);letter-spacing:-.025em}
   .role{
-    display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
-    font-size:15px;color:var(--ink);font-weight:700;margin:20px 0 0;
+    display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap;
+    font-size:15px;color:var(--ink);font-weight:700;margin:20px 0 0;white-space:nowrap;
   }
+  @media (max-width:400px){ .role{font-size:13.5px;gap:10px} .role .sep{width:20px} }
   .role .sep{width:28px;height:1px;background:var(--gold);display:inline-block}
   .role span{color:var(--muted);font-weight:600}
   .lede{color:var(--ink-2);font-size:17.5px;line-height:1.7;max-width:56ch;margin:16px auto 0}
@@ -409,7 +429,8 @@
       <span class="brand-mark">MJ</span>
       <span><span class="brand-name">Jhofanny</span><small>Meyzel Jhofany Yuana</small></span>
     </a>
-    <nav class="links" aria-label="Navigasi utama">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu"><i></i><i></i><i></i></button>
+    <nav class="links" id="nav-menu" aria-label="Navigasi utama">
       <a href="#tentang">Tentang</a>
       <a href="#proyek">Proyek</a>
       <a href="#keahlian">Keahlian</a>
@@ -426,7 +447,7 @@
       <div class="hero-grid">
         <div>
           <h1>Meyzel Jhofany <span class="thin">Yuana</span></h1>
-          <p class="role">Junior Python Developer <span class="sep"></span> <span>Junior Backend Developer</span></p>
+          <p class="role"><span class="sep"></span>Junior Python &amp; Backend Developer<span class="sep"></span></p>
           <p class="lede">Lulusan S1 Teknik Komputer Universitas AMIKOM Yogyakarta. Saya membangun aplikasi web dengan <strong>Python, Flask, dan SQL</strong> — semuanya sudah live di VPS saya sendiri.</p>
           <div class="cta">
             <a class="btn btn-primary" href="#proyek">Lihat proyek saya <span class="arr">↓</span></a>
@@ -721,4 +742,20 @@
 </footer>
 
 </body>
+<script>
+(function(){
+  var header=document.querySelector('header.site');
+  var btn=document.querySelector('.nav-toggle');
+  var nav=document.getElementById('nav-menu');
+  if(!btn||!header||!nav) return;
+  function close(){ header.classList.remove('nav-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Buka menu'); }
+  btn.addEventListener('click',function(){
+    var open=header.classList.toggle('nav-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+  });
+  nav.addEventListener('click',function(e){ if(e.target.closest('a')) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
 </html>
