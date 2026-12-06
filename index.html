@@ -451,6 +451,10 @@
     .badge i{animation:live-pulse 2.4s infinite}
     .avail-dot{animation:live-pulse 2.4s infinite}
   }
+  /* Polish v2.1: grup keahlian */
+  .skill-groups{position:relative;display:flex;flex-direction:column;gap:26px}
+  .skill-group h4{margin:0 0 12px;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+  .skill-group h4::after{content:"";flex:1;height:1px;background:var(--line)}
 </style>
 </head>
 <body>
@@ -745,18 +749,49 @@
         </div>
       </div>
       <div class="skills-panel">
-        <div class="skill-tags" role="list" aria-label="Daftar keahlian">
-          <span class="tag" role="listitem">Python</span>
-          <span class="tag" role="listitem">Flask</span>
-          <span class="tag" role="listitem">SQLite</span>
-          <span class="tag" role="listitem">SQL (dasar)</span>
-          <span class="tag" role="listitem">CRUD</span>
-          <span class="tag" role="listitem">HTML</span>
-          <span class="tag" role="listitem">CSS</span>
-          <span class="tag" role="listitem">Git</span>
-          <span class="tag" role="listitem">GitHub</span>
-          <span class="tag" role="listitem">unittest (dasar)</span>
-          <span class="tag" role="listitem">NLP (dasar)</span>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h4>Backend</h4>
+            <div class="skill-tags" role="list" aria-label="Keahlian backend">
+              <span class="tag" role="listitem">Python</span>
+              <span class="tag" role="listitem">Flask</span>
+              <span class="tag" role="listitem">SQLite</span>
+              <span class="tag" role="listitem">SQL (dasar)</span>
+              <span class="tag" role="listitem">CRUD</span>
+              <span class="tag" role="listitem">REST API</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Web</h4>
+            <div class="skill-tags" role="list" aria-label="Keahlian web">
+              <span class="tag" role="listitem">HTML</span>
+              <span class="tag" role="listitem">CSS</span>
+              <span class="tag" role="listitem">JavaScript</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Server &amp; Deployment</h4>
+            <div class="skill-tags" role="list" aria-label="Server dan deployment">
+              <span class="tag" role="listitem">Nginx</span>
+              <span class="tag" role="listitem">Gunicorn</span>
+              <span class="tag" role="listitem">Linux (dasar)</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Alat &amp; Pengujian</h4>
+            <div class="skill-tags" role="list" aria-label="Alat dan pengujian">
+              <span class="tag" role="listitem">Git</span>
+              <span class="tag" role="listitem">GitHub</span>
+              <span class="tag" role="listitem">unittest (dasar)</span>
+              <span class="tag" role="listitem">Keamanan Siber (dasar)</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Data &amp; AI</h4>
+            <div class="skill-tags" role="list" aria-label="Data dan AI">
+              <span class="tag" role="listitem">NLP (dasar)</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
