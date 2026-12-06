@@ -148,10 +148,10 @@
   .hero-grid{max-width:720px;margin:0 auto;text-align:center}
   .proj-visual, .proj-body{min-width:0}
   h1{
-    font-size:clamp(38px,5.6vw,60px);line-height:1.04;letter-spacing:-.035em;
+    font-size:clamp(38px,5.8vw,64px);line-height:1.04;letter-spacing:-.035em;
     margin:22px 0 0;font-weight:800;text-wrap:balance;
   }
-  h1 .thin{display:block;font-weight:600;color:var(--muted);letter-spacing:-.025em}
+  h1 .thin{display:block;font-weight:700;letter-spacing:-.025em;background:linear-gradient(100deg,var(--navy-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
   .role{
     display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap;
     font-size:15px;color:var(--ink);font-weight:700;margin:20px 0 0;white-space:nowrap;
@@ -423,6 +423,34 @@
   footer .f-brand{font-weight:700;color:var(--ink-2)}
   footer a{color:var(--ink-2);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line-strong)}
   footer a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+  /* ---------- Polish v2 (2026-12-06): modern ---------- */
+  .avail{display:inline-flex;align-items:center;gap:9px;margin:0;padding:8px 15px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:var(--shadow-sm);font-size:13.5px;font-weight:700;color:var(--ink-2)}
+  .avail-dot{width:8px;height:8px;border-radius:50%;background:#1a9e4b;flex:none}
+  .btn-primary:hover{transform:translateY(-1px)}
+  .contact::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px 200px at 88% -40px, color-mix(in srgb, var(--accent) 32%, transparent), transparent 70%)}
+  .contact-grid{z-index:1}
+  @media (min-width:821px){
+    .projects .proj.featured{grid-column:1/-1;display:grid;grid-template-columns:.92fr 1.08fr;background:linear-gradient(180deg,var(--accent-soft),var(--surface) 60%)}
+    .proj.featured .proj-visual{padding:20px 0 20px 20px;display:flex}
+    .proj.featured .mini-visual{flex:1;display:flex;flex-direction:column;justify-content:center}
+    .proj.featured .proj-body{padding:24px 28px 24px 8px}
+  }
+  @media (prefers-color-scheme: dark){
+    h1 .thin{background:linear-gradient(100deg,#9dbcff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  }
+  @media (prefers-reduced-motion: no-preference){
+    @keyframes hero-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .hero .avail{animation:hero-rise .6s cubic-bezier(.2,.7,.3,1) both}
+    .hero h1{animation:hero-rise .7s .06s cubic-bezier(.2,.7,.3,1) both}
+    .hero .role{animation:hero-rise .7s .14s cubic-bezier(.2,.7,.3,1) both}
+    .hero .lede{animation:hero-rise .7s .22s cubic-bezier(.2,.7,.3,1) both}
+    .hero .cta{animation:hero-rise .7s .3s cubic-bezier(.2,.7,.3,1) both}
+    .hero .hero-meta{animation:hero-rise .7s .38s cubic-bezier(.2,.7,.3,1) both}
+    @keyframes live-pulse{0%{box-shadow:0 0 0 3px rgba(26,158,75,.18)}50%{box-shadow:0 0 0 6px rgba(26,158,75,.08)}100%{box-shadow:0 0 0 3px rgba(26,158,75,.18)}}
+    .badge i{animation:live-pulse 2.4s infinite}
+    .avail-dot{animation:live-pulse 2.4s infinite}
+  }
 </style>
 </head>
 <body>
@@ -451,11 +479,13 @@
     <div class="wrap hero-inner">
       <div class="hero-grid">
         <div>
+          <p class="avail"><span class="avail-dot"></span>Terbuka untuk peluang kerja</p>
           <h1>Meyzel Jhofany <span class="thin">Yuana</span></h1>
           <p class="role"><span class="sep"></span>Junior Python &amp; Backend Developer<span class="sep"></span></p>
           <p class="lede">Lulusan S1 Teknik Komputer Universitas AMIKOM Yogyakarta. Saya membangun aplikasi web dengan <strong>Python, Flask, dan SQL</strong> — semuanya sudah live di VPS saya sendiri.</p>
           <div class="cta">
             <a class="btn btn-primary" href="#proyek">Lihat proyek saya <span class="arr">↓</span></a>
+            <a class="btn btn-ghost" href="https://github.com/Jhofanny" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
           </div>
           <div class="hero-meta">
             <div><b>Yogyakarta</b><span>Lokasi · Indonesia</span></div>
