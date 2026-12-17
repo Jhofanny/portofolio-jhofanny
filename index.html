@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Portofolio Meyzel Jhofany Yuana — Junior Python Developer / Junior Backend Developer di Yogyakarta. Proyek: TokoAPI Store, StockFlow, KasirKu, TokoAPI, FinanceTrack, dan Deteksi Pesan Phishing Berbasis NLP." />
+<meta name="description" content="Portofolio Meyzel Jhofany Yuana — Junior Backend / Full-Stack Developer di Yogyakarta. Proyek live: mini-SumoPod (Go + React), TopupSini, TokoAPI Store, StockFlow, KasirKu, dan Deteksi Pesan Phishing Berbasis NLP." />
 <link rel="icon" href="data:," />
 <title>Portofolio Jhofanny — Meyzel Jhofany Yuana</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -455,9 +455,57 @@
   .skill-groups{position:relative;display:flex;flex-direction:column;gap:26px}
   .skill-group h4{margin:0 0 12px;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
   .skill-group h4::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* ---------- Animasi elegan v3 (2026-12-18): terasa di HP ---------- */
+  .scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none;
+    background:linear-gradient(90deg,var(--gold),var(--accent));transform:scaleX(0);transform-origin:0 50%}
+  header.site{transition:box-shadow .3s ease}
+  header.site.scrolled{box-shadow:0 10px 30px -18px rgba(12,18,34,.35)}
+  nav.links a{position:relative}
+  nav.links a:not(.nav-cta)::after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:2px;border-radius:2px;
+    background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+  nav.links a:not(.nav-cta):hover::after{transform:scaleX(1)}
+  .hero-meta b,.edu .ipk b{font-variant-numeric:tabular-nums}
+  .btn:active{transform:scale(.97)}
+  .proj:active{transform:scale(.995)}
+  .skill-tags .tag:active{transform:scale(.96)}
+  @media (hover:hover){
+    .proj:hover{transform:translateY(-6px)}
+    .btn:hover{transform:translateY(-2px)}
+    .skill-tags .tag:hover{transform:translateY(-3px)}
+    .contact-actions .btn:hover{transform:translateX(4px)}
+  }
+  .sec-head .no::after{transition:width .9s cubic-bezier(.16,1,.3,1) .25s}
+  .sec-head.rv.in .no::after{width:64px}
+  @media (prefers-reduced-motion: no-preference){
+    @keyframes hero-rise2{from{opacity:0;transform:translateY(30px) scale(.985);filter:blur(6px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+    .hero .avail{animation:hero-rise2 .8s cubic-bezier(.16,1,.3,1) both}
+    .hero h1{animation:hero-rise2 .95s .1s cubic-bezier(.16,1,.3,1) both}
+    .hero .role{animation:hero-rise2 .9s .22s cubic-bezier(.16,1,.3,1) both}
+    .hero .lede{animation:hero-rise2 .9s .34s cubic-bezier(.16,1,.3,1) both}
+    .hero .cta{animation:hero-rise2 .9s .46s cubic-bezier(.16,1,.3,1) both}
+    .hero .hero-meta{animation:hero-rise2 .9s .58s cubic-bezier(.16,1,.3,1) both}
+    h1 .thin{background-image:linear-gradient(100deg,var(--navy-2),var(--accent) 55%,var(--navy-2));
+      background-size:200% 100%;animation:thin-shift 7s ease-in-out infinite alternate}
+    @keyframes thin-shift{from{background-position:0% 50%}to{background-position:100% 50%}}
+    @keyframes avail-ring{0%{box-shadow:0 0 0 0 rgba(26,158,75,.45)}70%{box-shadow:0 0 0 8px rgba(26,158,75,0)}100%{box-shadow:0 0 0 0 rgba(26,158,75,0)}}
+    .avail-dot{animation:avail-ring 2.2s ease-out infinite}
+    .rv{opacity:0;transform:translateY(38px) scale(.985);
+      transition:opacity .85s cubic-bezier(.16,1,.3,1) var(--d,0ms),transform .85s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+    .rv.in{opacity:1;transform:translateY(0) scale(1)}
+    .rv-tag{opacity:0;transform:translateY(16px) scale(.94);
+      transition:opacity .55s cubic-bezier(.16,1,.3,1) var(--d,0ms),transform .55s cubic-bezier(.16,1,.3,1) var(--d,0ms),border-color .18s ease,box-shadow .18s ease}
+    .rv-tag.in{opacity:1;transform:translateY(0) scale(1)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv,.rv-tag{opacity:1!important;transform:none!important}
+    .scroll-progress{display:none}
+  }
 </style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 
 <header class="site">
   <div class="wrap nav">
@@ -485,16 +533,16 @@
         <div>
           <p class="avail"><span class="avail-dot"></span>Terbuka untuk peluang kerja</p>
           <h1>Meyzel Jhofany <span class="thin">Yuana</span></h1>
-          <p class="role"><span class="sep"></span>Junior Python &amp; Backend Developer<span class="sep"></span></p>
-          <p class="lede">Lulusan S1 Teknik Komputer Universitas AMIKOM Yogyakarta. Saya membangun aplikasi web dengan <strong>Python, Flask, dan SQL</strong> — semuanya sudah live di VPS saya sendiri.</p>
+          <p class="role"><span class="sep"></span>Junior Backend / Full-Stack Developer<span class="sep"></span></p>
+          <p class="lede">Lulusan S1 Teknik Komputer Universitas AMIKOM Yogyakarta. Saya membangun, men-deploy, dan mengoperasikan aplikasi web live end-to-end dengan <strong>Go, Python, React, dan PostgreSQL</strong> — dari platform cloud mini sampai toko digital yang benar-benar berjalan.</p>
           <div class="cta">
             <a class="btn btn-primary" href="#proyek">Lihat proyek saya <span class="arr">↓</span></a>
             <a class="btn btn-ghost" href="https://github.com/Jhofanny" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
           </div>
           <div class="hero-meta">
             <div><b>Yogyakarta</b><span>Lokasi · Indonesia</span></div>
-            <div><b>3,51 <em>/ 4,00</em></b><span>IPK · AMIKOM</span></div>
-            <div><b>6</b><span>Proyek</span></div>
+            <div><b data-count="3.51" data-decimals="2">3,51 <em>/ 4,00</em></b><span>IPK · AMIKOM</span></div>
+            <div><b data-count="6" data-decimals="0">6</b><span>Proyek</span></div>
           </div>
         </div>
       </div>
@@ -509,23 +557,23 @@
           <span class="no">01 / TENTANG</span>
           <h2>Tentang saya</h2>
         </div>
-        <p>Backend — praktik nyata, sampai online</p>
+        <p>Backend / full-stack — praktik nyata, sampai online</p>
       </div>
       <div class="about">
         <div class="about-card">
-          <p class="drop">Saya <strong>Meyzel Jhofany Yuana</strong>, lulusan <strong>S1 Teknik Komputer AMIKOM Yogyakarta</strong> — <span class="kw-ipk">IPK 3,51/4,00</span>. Fokus saya <strong>backend</strong> dengan <span class="kw">Python</span>, <span class="kw">Flask</span>, dan <span class="kw">SQL</span>: belajar <strong>langsung praktik</strong>, audit keamanan, perbaiki lewat <strong>branch &amp; pull request GitHub</strong>, lalu deploy sendiri ke <span class="kw-vps">VPS DigitalOcean</span> (Ubuntu 24.04, Nginx + Gunicorn). Sekarang saya berbasis di <strong>Yogyakarta, Indonesia</strong>.</p>
+          <p class="drop">Saya <strong>Meyzel Jhofany Yuana</strong>, lulusan <strong>S1 Teknik Komputer AMIKOM Yogyakarta</strong> — <span class="kw-ipk">IPK 3,51/4,00</span>. Fokus saya <strong>backend yang aman</strong> dengan <span class="kw">Go</span>, <span class="kw">Python</span>, <span class="kw">React</span>, dan <span class="kw">PostgreSQL</span>: belajar <strong>langsung praktik</strong>, audit keamanan mandiri, pengujian otomatis, lalu deploy dan operasikan sendiri di <span class="kw-vps">VPS Ubuntu</span> (Nginx, Docker, HTTPS). Sekarang saya berbasis di <strong>Yogyakarta, Indonesia</strong>.</p>
         </div>
         <aside class="about-side" aria-label="Fakta singkat">
           <div>
             <h3>Fakta singkat</h3>
             <ul class="about-facts">
-              <li><span>Fokus</span><b>Backend · Python</b></li>
+              <li><span>Fokus</span><b>Backend / Full-Stack</b></li>
               <li><span>Basis</span><b>Yogyakarta, ID</b></li>
               <li><span>Lulusan</span><b>AMIKOM · 2026</b></li>
-              <li><span>Live demo</span><b>3 proyek</b></li>
+              <li><span>Proyek live</span><b>5 proyek</b></li>
             </ul>
           </div>
-          <p class="stack-line">Stack —<br><b>Python · Flask · SQLite · Git · Nginx · Gunicorn</b></p>
+          <p class="stack-line">Stack —<br><b>Go · Python · React · PostgreSQL · Redis · Docker</b></p>
         </aside>
       </div>
     </div>
@@ -539,11 +587,83 @@
           <span class="no">02 / PROYEK</span>
           <h2>Proyek saya</h2>
         </div>
-        <p>TokoAPI Store, StockFlow, KasirKu, dan TokoAPI bisa langsung dicoba lewat live demo, sisanya di GitHub.</p>
+        <p>Lima proyek pertama live dan bisa langsung dibuka; bagian sandbox/demo diberi label jujur di antarmukanya.</p>
       </div>
       <div class="projects">
 
         <article class="proj featured">
+          <div class="proj-visual">
+            <div class="mini-visual" aria-hidden="true">
+              <div class="row"><span><small>Deploy</small><b>Container dari katalog aplikasi</b></span><b class="acc">Docker</b></div>
+              <div class="row"><span><small>Kuota AI API</small><b>100.000 → 99.829 token</b></span><b class="acc">Terbukti live</b></div>
+              <div class="row"><span><small>Top-up saldo</small><b>Invoice QRIS / VA</b></span><b>Sandbox</b></div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div>
+                <h3>mini-SumoPod — Platform Cloud Mini</h3>
+                <p class="sub">Proyek pribadi · 2026</p>
+              </div>
+              <div class="proj-badges">
+                <span class="badge featured">★ UNGGULAN</span>
+                <span class="badge"><i></i> LIVE</span>
+              </div>
+            </div>
+            <p>Platform cloud mini end-to-end: registrasi/login, top-up saldo sandbox, deploy container dari katalog aplikasi, dan penjualan kuota token AI dengan API key — endpoint chat kompatibel OpenAI yang memotong kuota per pemakaian. Bagian pembayaran dan model AI diberi label sandbox/demo secara jujur.</p>
+            <ul class="feat">
+              <li>Login bcrypt · sesi JWT + Redis</li>
+              <li>Top-up sandbox anti double-credit</li>
+              <li>Container berbatas CPU/RAM</li>
+              <li>API key ter-hash · kuota per pakai</li>
+              <li>26/26 tes · diaudit dua putaran</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Go</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Docker</span>
+            </div>
+            <div class="proj-actions">
+              <a class="btn btn-primary" href="https://minisumopod.my.id/" target="_blank" rel="noopener">Buka Live <span class="arr">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj featured">
+          <div class="proj-visual">
+            <div class="mini-visual" aria-hidden="true">
+              <div class="row"><span><small>Katalog</small><b>31 produk aktif</b></span><b class="acc">Toko live</b></div>
+              <div class="row"><span><small>Bayar</small><b>QRIS · kedaluwarsa 60 menit</b></span><b class="acc">QRIS</b></div>
+              <div class="row"><span><small>Pengujian</small><b>820/820 tes hijau</b></span><b class="acc">Teraudit</b></div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div>
+                <h3>TopupSini — Toko Digital Live</h3>
+                <p class="sub">Toko berjalan · 2026</p>
+              </div>
+              <div class="proj-badges">
+                <span class="badge featured">★ UNGGULAN</span>
+                <span class="badge"><i></i> LIVE</span>
+              </div>
+            </div>
+            <p>Toko digital yang benar-benar beroperasi: katalog produk, pembayaran QRIS, dan worker pemenuhan pesanan otomatis ke supplier dengan pengaman stok tiga lapis. Dua audit keamanan — termasuk 470 serangan adversarial — ditutup seluruhnya dan terverifikasi.</p>
+            <ul class="feat">
+              <li>31 produk aktif</li>
+              <li>Bayar QRIS · kedaluwarsa 60 menit</li>
+              <li>Pemenuhan pesanan otomatis</li>
+              <li>Pengaman stok tiga lapis</li>
+              <li>820/820 tes · backup harian</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">QRIS</span><span class="tag">Worker otomatis</span><span class="tag">VPS Jakarta</span><span class="tag">HTTPS</span>
+            </div>
+            <div class="proj-actions">
+              <a class="btn btn-primary" href="https://topupsini.my.id/" target="_blank" rel="noopener">Buka Toko <span class="arr">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
           <div class="proj-visual">
             <div class="mini-visual" aria-hidden="true">
               <div class="row"><span><small>Katalog</small><b>8 produk · Cari &amp; filter</b></span><b class="acc">Toko</b></div>
@@ -554,15 +674,12 @@
           <div class="proj-body">
             <div class="proj-top">
               <div>
-                <h3>TokoAPI Store — Toko Online</h3>
+                <h3>TokoAPI Store — Toko Online + REST API</h3>
                 <p class="sub">Proyek pribadi · 2026</p>
               </div>
-              <div class="proj-badges">
-                <span class="badge featured">★ UNGGULAN</span>
-                <span class="badge"><i></i> LIVE</span>
-              </div>
+              <span class="badge"><i></i> LIVE</span>
             </div>
-            <p>Toko online di atas TokoAPI: katalog, keranjang, checkout, bayar QRIS via Tripay, dan dashboard penjual — tab pembeli dan admin dipisah, sudah lolos audit keamanan.</p>
+            <p>Toko online penuh di atas REST API Flask buatan sendiri: katalog, keranjang, checkout atomik, bayar QRIS via Tripay Sandbox, dan dashboard penjual. API-nya memakai JWT dengan rotasi refresh-token dan webhook terverifikasi HMAC — lulus audit keamanan tanpa temuan.</p>
             <ul class="feat">
               <li>Katalog + keranjang + checkout</li>
               <li>Bayar QRIS via Tripay Sandbox</li>
@@ -652,66 +769,6 @@
         <article class="proj">
           <div class="proj-visual">
             <div class="mini-visual" aria-hidden="true">
-              <div class="row"><span><small>Auth</small><b>JWT · Admin / User</b></span><b class="acc">Token</b></div>
-              <div class="row"><span><small>Belanja</small><b>Keranjang &amp; Checkout</b></span><b>Terkunci</b></div>
-              <div class="row"><span><small>Bayar</small><b>TRIPAY · Webhook</b></span><b class="acc">Dibayar</b></div>
-            </div>
-          </div>
-          <div class="proj-body">
-            <div class="proj-top">
-              <div>
-                <h3>TokoAPI — REST API E-Commerce</h3>
-                <p class="sub">Proyek pribadi · 2026</p>
-              </div>
-              <span class="badge"><i></i> LIVE</span>
-            </div>
-            <p>REST API toko online: login JWT, keranjang, checkout, dan pembayaran QRIS via Tripay Sandbox — stok dikunci saat checkout dan berkurang permanen hanya setelah dibayar.</p>
-            <ul class="feat">
-              <li>Auth JWT + refresh token</li>
-              <li>Keranjang &amp; checkout atomik</li>
-              <li>Bayar QRIS via Tripay + webhook</li>
-              <li>102 tes · 0 kritikal</li>
-            </ul>
-            <div class="tags">
-              <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span>
-            </div>
-            <div class="proj-actions">
-              <a class="btn btn-primary" href="https://tokoapi.meyzel.my.id/" target="_blank" rel="noopener">Live Demo <span class="arr">↗</span></a>
-              <a class="btn btn-ghost" href="https://github.com/Jhofanny/tokoapi" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="proj">
-          <div class="proj-visual">
-            <div class="mini-visual" aria-hidden="true">
-              <div class="row"><span><small>Transaksi</small><b>Pemasukan</b></span><b class="acc">+ masuk</b></div>
-              <div class="row"><span><small>Transaksi</small><b>Pengeluaran</b></span><b>− keluar</b></div>
-              <div class="row"><span><small>Riwayat</small><b>Semua transaksi tercatat</b></span><b>SQLite</b></div>
-            </div>
-          </div>
-          <div class="proj-body">
-            <div class="proj-top">
-              <div>
-                <h3>FinanceTrack — Aplikasi Keuangan Pribadi</h3>
-                <p class="sub">Proyek pribadi · 2026</p>
-              </div>
-              <span class="badge plain">GitHub</span>
-            </div>
-            <p>Aplikasi keuangan pribadi untuk mencatat pemasukan, pengeluaran, dan riwayat transaksi, supaya arus uang harian lebih terkontrol dan mudah ditelusuri.</p>
-            <p>Proyek terkait: repo <a href="https://github.com/Jhofanny/catatan-keuangan" target="_blank" rel="noopener">catatan-keuangan</a> di GitHub saya.</p>
-            <div class="tags">
-              <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span>
-            </div>
-            <div class="proj-actions">
-              <a class="btn btn-ghost" href="https://github.com/Jhofanny/catatan-keuangan" target="_blank" rel="noopener">Repo catatan-keuangan <span class="arr">↗</span></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="proj">
-          <div class="proj-visual">
-            <div class="mini-visual" aria-hidden="true">
               <div class="row"><span><small>Input</small><b>Pesan teks singkat</b></span><b>Teks</b></div>
               <div class="row"><span><small>Proses</small><b>Analisis NLP</b></span><b class="acc">NLP</b></div>
               <div class="row"><span><small>Output</small><b>Indikasi phishing / aman</b></span><b>Deteksi</b></div>
@@ -753,42 +810,54 @@
           <div class="skill-group">
             <h4>Backend</h4>
             <div class="skill-tags" role="list" aria-label="Keahlian backend">
+              <span class="tag" role="listitem">Go</span>
               <span class="tag" role="listitem">Python</span>
               <span class="tag" role="listitem">Flask</span>
-              <span class="tag" role="listitem">SQLite</span>
-              <span class="tag" role="listitem">SQL (dasar)</span>
-              <span class="tag" role="listitem">CRUD</span>
               <span class="tag" role="listitem">REST API</span>
+              <span class="tag" role="listitem">JWT</span>
+              <span class="tag" role="listitem">PostgreSQL</span>
+              <span class="tag" role="listitem">SQLite</span>
+              <span class="tag" role="listitem">Redis</span>
             </div>
           </div>
           <div class="skill-group">
-            <h4>Web</h4>
-            <div class="skill-tags" role="list" aria-label="Keahlian web">
+            <h4>Frontend</h4>
+            <div class="skill-tags" role="list" aria-label="Keahlian frontend">
+              <span class="tag" role="listitem">React (Vite)</span>
+              <span class="tag" role="listitem">JavaScript</span>
               <span class="tag" role="listitem">HTML</span>
               <span class="tag" role="listitem">CSS</span>
-              <span class="tag" role="listitem">JavaScript</span>
             </div>
           </div>
           <div class="skill-group">
-            <h4>Server &amp; Deployment</h4>
-            <div class="skill-tags" role="list" aria-label="Server dan deployment">
+            <h4>Keamanan</h4>
+            <div class="skill-tags" role="list" aria-label="Keamanan">
+              <span class="tag" role="listitem">Audit keamanan web</span>
+              <span class="tag" role="listitem">CSRF</span>
+              <span class="tag" role="listitem">Rate limiting</span>
+              <span class="tag" role="listitem">CSP</span>
+              <span class="tag" role="listitem">bcrypt</span>
+              <span class="tag" role="listitem">Verifikasi webhook (HMAC)</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Deployment &amp; Operasi</h4>
+            <div class="skill-tags" role="list" aria-label="Deployment dan operasi">
+              <span class="tag" role="listitem">Docker</span>
               <span class="tag" role="listitem">Nginx</span>
               <span class="tag" role="listitem">Gunicorn</span>
-              <span class="tag" role="listitem">Linux (dasar)</span>
+              <span class="tag" role="listitem">Ubuntu VPS</span>
+              <span class="tag" role="listitem">HTTPS (Let’s Encrypt)</span>
+              <span class="tag" role="listitem">Git &amp; GitHub</span>
+              <span class="tag" role="listitem">GitHub Actions (CI)</span>
+              <span class="tag" role="listitem">Monitoring &amp; backup</span>
             </div>
           </div>
           <div class="skill-group">
-            <h4>Alat &amp; Pengujian</h4>
-            <div class="skill-tags" role="list" aria-label="Alat dan pengujian">
-              <span class="tag" role="listitem">Git</span>
-              <span class="tag" role="listitem">GitHub</span>
-              <span class="tag" role="listitem">unittest (dasar)</span>
-              <span class="tag" role="listitem">Keamanan Siber (dasar)</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <h4>Data &amp; AI</h4>
-            <div class="skill-tags" role="list" aria-label="Data dan AI">
+            <h4>Pengujian &amp; Data</h4>
+            <div class="skill-tags" role="list" aria-label="Pengujian dan data">
+              <span class="tag" role="listitem">unittest / integration test</span>
+              <span class="tag" role="listitem">E2E (Playwright)</span>
               <span class="tag" role="listitem">NLP (dasar)</span>
             </div>
           </div>
@@ -813,7 +882,7 @@
           <p class="dim">Skripsi: Deteksi Pesan Phishing Berbasis NLP.</p>
         </div>
         <div class="ipk">
-          <b>3,51 <em>/ 4,00</em></b>
+          <b data-count="3.51" data-decimals="2">3,51 <em>/ 4,00</em></b>
           <span>Indeks Prestasi Kumulatif</span>
         </div>
       </div>
@@ -828,7 +897,7 @@
           <div>
             <span class="no">05 / KONTAK</span>
             <h2>Mari terhubung.</h2>
-            <p>Saya terbuka untuk peluang sebagai Junior Python Developer / Junior Backend Developer. Kirim email atau lihat kode saya di GitHub.</p>
+            <p>Saya terbuka untuk peluang sebagai Junior Backend / Full-Stack Developer. Kirim email atau lihat kode saya di GitHub.</p>
           </div>
           <div class="contact-actions">
             <a class="btn" href="mailto:yjhofan@gmail.com"><span><small>Email</small><span class="lbl">yjhofan@gmail.com</span></span><span class="arr">↗</span></a>
@@ -848,6 +917,88 @@
   </div>
 </footer>
 
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Garis progres scroll + bayangan nav */
+  var bar = document.querySelector('.scroll-progress');
+  var header = document.querySelector('header.site');
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if(bar) bar.style.transform = 'scaleX(' + ratio + ')';
+      if(header) header.classList.toggle('scrolled', window.scrollY > 8);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  onScroll();
+  if(reduced || !('IntersectionObserver' in window)) return;
+
+  /* Count-up angka (teks akhir tetap persis seperti semula) */
+  function countUp(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    var node = el.firstChild;
+    if(!node || isNaN(target)) return;
+    var finalText = node.nodeValue;
+    var start = null, dur = 1500;
+    function frame(ts){
+      if(!start) start = ts;
+      var t = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - t, 3);
+      node.nodeValue = (target * eased).toFixed(dec).replace('.', ',') + (dec ? ' ' : '');
+      if(t < 1) requestAnimationFrame(frame); else node.nodeValue = finalText;
+    }
+    requestAnimationFrame(frame);
+  }
+  var countIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ countIO.unobserve(en.target); countUp(en.target); }
+    });
+  }, {threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    if(el.closest('.hero')) setTimeout(function(){ countUp(el); }, 650);
+    else countIO.observe(el);
+  });
+
+  /* Reveal saat scroll, stagger terbatas agar HP tetap mulus */
+  function arm(el, delay, cls){
+    el.classList.add(cls);
+    el.style.setProperty('--d', delay + 'ms');
+    revealIO.observe(el);
+  }
+  var revealIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el = en.target;
+      revealIO.unobserve(el);
+      el.classList.add('in');
+      var delay = parseInt(el.style.getPropertyValue('--d')) || 0;
+      setTimeout(function(){
+        el.classList.remove('rv','rv-tag','in');
+        el.style.removeProperty('--d');
+      }, delay + 1000);
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.sec-head,.about-card,.about-side,.edu,.contact,footer .wrap')
+    .forEach(function(el){ arm(el, 0, 'rv'); });
+  document.querySelectorAll('.proj')
+    .forEach(function(el, i){ arm(el, (i % 2) * 140, 'rv'); });
+  document.querySelectorAll('.skill-group')
+    .forEach(function(el, i){ arm(el, Math.min(i, 3) * 90, 'rv'); });
+  document.querySelectorAll('.skill-tags .tag')
+    .forEach(function(el, i){ arm(el, (i % 8) * 45, 'rv-tag'); });
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv,.rv-tag').forEach(function(el){ el.classList.add('in'); });
+  });
+})();
+</script>
 </body>
 <script>
 (function(){
