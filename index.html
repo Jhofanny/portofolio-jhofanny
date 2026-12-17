@@ -497,6 +497,12 @@
       transition:opacity .55s cubic-bezier(.16,1,.3,1) var(--d,0ms),transform .55s cubic-bezier(.16,1,.3,1) var(--d,0ms),border-color .18s ease,box-shadow .18s ease}
     .rv-tag.in{opacity:1;transform:translateY(0) scale(1)}
   }
+  @media (max-width:400px){
+    .hero-meta div{padding-right:8px;margin-right:8px}
+    .hero-meta div + div{padding-left:8px;margin-right:8px}
+    .hero-meta b{font-size:15px;white-space:nowrap}
+    .hero-meta b em{font-size:12px}
+  }
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .rv,.rv-tag{opacity:1!important;transform:none!important}
