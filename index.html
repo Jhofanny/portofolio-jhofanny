@@ -556,6 +556,27 @@
   @media (prefers-reduced-motion: reduce){
     .hero::before,.hero::after,.proj .shot{animation:none!important;transform:none!important}
   }
+
+  /* ---------- Hero rapi v5 (2026-12-18): nama satu baris di desktop ----------
+     Keluhan user: "Yuana" yatim sendirian di baris kedua + hero terasa kosong
+     di layar lebar. Nama kini satu baris (nowrap hanya saat ruang cukup),
+     container dilebarkan, ruang vertikal dirapatkan. Di HP nama dua baris
+     seimbang: "Meyzel" / "Jhofany Yuana". */
+  .hero-inner{padding:54px 24px 50px}
+  .hero-grid{max-width:940px}
+  h1{font-size:clamp(42px,5vw,66px);margin-top:18px}
+  h1 .thin{display:inline}
+  @media (min-width:900px){ h1{white-space:nowrap} }
+  .role{margin-top:16px}
+  .lede{max-width:64ch;margin-top:14px}
+  .cta{margin-top:24px}
+  .hero-meta{max-width:860px;margin:30px auto 0}
+  @media (max-width:820px){
+    .hero-inner{padding:40px 18px 38px}
+    h1{font-size:clamp(36px,9.6vw,46px);line-height:1.08}
+  }
+  @media (max-width:640px){ h1 .thin{display:block} }
+  @media (max-width:400px){ h1{font-size:clamp(32px,9.4vw,38px)} }
 </style>
 </head>
 <body>
@@ -586,7 +607,7 @@
       <div class="hero-grid">
         <div>
           <p class="avail"><span class="avail-dot"></span>Terbuka untuk peluang kerja</p>
-          <h1>Meyzel Jhofany <span class="thin">Yuana</span></h1>
+          <h1>Meyzel <span class="thin">Jhofany Yuana</span></h1>
           <p class="role"><span class="sep"></span>Junior Backend / Full-Stack Developer<span class="sep"></span></p>
           <p class="lede">Lulusan S1 Teknik Komputer Universitas AMIKOM Yogyakarta. Saya membangun, men-deploy, dan mengoperasikan aplikasi web live end-to-end dengan <strong>Go, Python, React, dan PostgreSQL</strong> — dari platform cloud mini sampai toko digital yang benar-benar berjalan.</p>
           <div class="cta">
