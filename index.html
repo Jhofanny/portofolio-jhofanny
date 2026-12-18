@@ -307,6 +307,17 @@
   .mini-visual .row > b{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--muted);text-align:right}
   .mini-visual .acc{color:var(--accent)!important}
 
+  /* Screenshot asli dalam bingkai browser mini (2026-12-18) */
+  .shot{margin:0 0 14px;border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm)}
+  .shot-bar{display:flex;align-items:center;gap:6px;padding:7px 12px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+  .shot-bar i{width:9px;height:9px;border-radius:50%;background:var(--line-strong);flex:none}
+  .shot-bar i:first-child{background:#e0655a}.shot-bar i:nth-child(2){background:#e3b341}.shot-bar i:nth-child(3){background:#3fae6a}
+  .shot-bar span{margin-left:8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .proj.featured .proj-visual{flex-direction:column}
+  @media (hover:hover){ .shot img{transition:transform .5s cubic-bezier(.16,1,.3,1)} .proj:hover .shot img{transform:scale(1.025)} }
+  @media (prefers-reduced-motion: reduce){ .shot img{transition:none} .proj:hover .shot img{transform:none} }
+
   /* ---------- Skills ---------- */
   .skills-panel{
     position:relative;overflow:hidden;
@@ -599,6 +610,7 @@
 
         <article class="proj featured">
           <div class="proj-visual">
+            <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>minisumopod.my.id</span></div><img src="img/minisumopod.webp?v=20261218" alt="Tampilan halaman utama mini-SumoPod: cloud kecil untuk deploy aplikasi dan jualan AI" width="880" height="550" loading="lazy" decoding="async"></figure>
             <div class="mini-visual" aria-hidden="true">
               <div class="row"><span><small>Deploy</small><b>Container dari katalog aplikasi</b></span><b class="acc">Docker</b></div>
               <div class="row"><span><small>Kuota AI API</small><b>100.000 → 99.829 token</b></span><b class="acc">Terbukti live</b></div>
@@ -635,6 +647,7 @@
 
         <article class="proj featured">
           <div class="proj-visual">
+            <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>topupsini.my.id</span></div><img src="img/topupsini.webp?v=20261218" alt="Tampilan etalase toko digital TopupSini" width="880" height="550" loading="lazy" decoding="async"></figure>
             <div class="mini-visual" aria-hidden="true">
               <div class="row"><span><small>Katalog</small><b>31 produk aktif</b></span><b class="acc">Toko live</b></div>
               <div class="row"><span><small>Bayar</small><b>QRIS · kedaluwarsa 60 menit</b></span><b class="acc">QRIS</b></div>
@@ -671,6 +684,7 @@
 
         <article class="proj">
           <div class="proj-visual">
+            <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>tokoapi.meyzel.my.id/toko</span></div><img src="img/tokoapi.webp?v=20261218" alt="Tampilan toko online TokoAPI Store" width="760" height="475" loading="lazy" decoding="async"></figure>
             <div class="mini-visual" aria-hidden="true">
               <div class="row"><span><small>Katalog</small><b>8 produk · Cari &amp; filter</b></span><b class="acc">Toko</b></div>
               <div class="row"><span><small>Bayar</small><b>QRIS via Tripay</b></span><b class="acc">QRIS</b></div>
@@ -705,6 +719,7 @@
 
         <article class="proj">
           <div class="proj-visual">
+            <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>stockflow.meyzel.my.id</span></div><img src="img/stockflow.webp?v=20261218" alt="Tampilan dashboard StockFlow manajemen inventaris" width="760" height="475" loading="lazy" decoding="async"></figure>
             <div class="mini-visual" aria-hidden="true">
               <div class="row"><span><small>Produk</small><b>CRUD · SKU unik</b></span><b class="acc">Stok</b></div>
               <div class="row"><span><small>Stok</small><b>Masuk / Keluar</b></span><b>Riwayat</b></div>
@@ -740,6 +755,7 @@
 
         <article class="proj">
           <div class="proj-visual">
+            <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>kasir.meyzel.my.id</span></div><img src="img/kasirku.webp?v=20261218" alt="Tampilan aplikasi kasir KasirKu dengan keranjang belanja" width="760" height="475" loading="lazy" decoding="async"></figure>
             <div class="mini-visual" aria-hidden="true">
               <div class="row"><span><small>Keranjang</small><b>Total otomatis</b></span><b class="acc">Kasir</b></div>
               <div class="row"><span><small>Bayar</small><b>Tunai / QRIS</b></span><b>Simulasi</b></div>
