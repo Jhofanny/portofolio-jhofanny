@@ -576,7 +576,7 @@
               <li><span>Fokus</span><b>Backend / Full-Stack</b></li>
               <li><span>Basis</span><b>Yogyakarta, ID</b></li>
               <li><span>Lulusan</span><b>AMIKOM · 2026</b></li>
-              <li><span>Proyek live</span><b>5 proyek</b></li>
+              <li><span>Proyek live</span><b>5 dari 6 proyek</b></li>
             </ul>
           </div>
           <p class="stack-line">Stack —<br><b>Go · Python · React · PostgreSQL · Redis · Docker</b></p>
@@ -991,7 +991,17 @@
         el.style.removeProperty('--d');
       }, delay + 1000);
     });
-  }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  }, {threshold:.05, rootMargin:'0px 0px -40px 0px'});
+  /* Pengaman dasar halaman: footer di paling bawah harus tetap muncul
+     walau observer tidak terpicu (mis. desktop lebar / scroll mentok). */
+  function revealNearBottom(){
+    if(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4){
+      document.querySelectorAll('.rv,.rv-tag').forEach(function(el){ el.classList.add('in'); });
+    }
+  }
+  window.addEventListener('scroll', revealNearBottom, {passive:true});
+  window.addEventListener('resize', revealNearBottom, {passive:true});
+  window.addEventListener('load', revealNearBottom);
   document.querySelectorAll('.sec-head,.about-card,.about-side,.edu,.contact,footer .wrap')
     .forEach(function(el){ arm(el, 0, 'rv'); });
   document.querySelectorAll('.proj')
